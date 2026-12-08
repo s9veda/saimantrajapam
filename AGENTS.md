@@ -1,5 +1,7 @@
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
+The Expo project is `src/` (screens in `src/web`, native projects in `src/ios` and `src/android`). The Cloudflare Worker API is `src/api` and uses Turso. From the repo root, `npm start`, `npm run ios`, `npm run android`, and `npm run web` run the app; `npm run dev:api` runs the API. `npm run typecheck` checks the API, `npm run typecheck:app` and `npm run lint` check the app.
+
 ## Expo has changed — do not trust your training data
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:

@@ -6,6 +6,7 @@ node_modules/
 # Expo
 .expo/
 dist/
+session/
 web-build/
 expo-env.d.ts
 
@@ -37,8 +38,11 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# generated native folders
+# A previous prebuild lived at the repo root. Platform projects now live in src/ios and src/android.
 /ios
 /android
 .wrangler/
 .dev.vars
+.dev.vars.*
+.prod.vars
+.prod.vars.*

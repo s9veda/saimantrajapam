@@ -1,0 +1,14 @@
+import en from '../en/app';
+
+export default {
+  ...en,
+  datePicker: { selectDate: 'Choisir une date', done: 'Terminé', year: 'Année', month: 'Mois', day: 'Jour', close: 'Fermer', closeModal: 'Fermer la fenêtre' },
+  app: { title: 'Sri Sathya Sai Mantra Japam' },
+  tabs: { dashboard: 'Tableau de bord', breakdown: 'Détail', map: 'Carte' },
+  dashboard: { ...en.dashboard, totalCount: 'Total', submitJapam: 'Soumettre votre nombre de récitations' },
+  breakdown: { title: 'Détail quotidien', summary: 'Résumé', totalDays: 'Nombre de jours', totalChants: 'Total des récitations', dailyAverage: 'Moyenne quotidienne', anonymous: 'Anonyme', all: 'Tous' },
+  submit: { ...en.submit, title: 'Soumettre aujourd’hui', hintAnonymous: 'Votre contribution est anonyme. Inscrivez-vous pour associer votre nom.', dateLabel: 'Date (obligatoire)', countLabel: 'Nombre de récitations (obligatoire)', countPlaceholder: 'Saisir le nombre', button: 'Soumettre votre nombre de récitations', dateFuture: 'La date ne peut pas être dans le futur', required: 'Indiquez la date et le nombre', submittingAs: 'Contribution de', loggingInAs: 'Enregistrement pour {name}', anonymousUser: 'anonyme' },
+  map: { title: 'Lieux de participation', locationSummary: 'Résumé des lieux', noLocations: 'Aucun lieu indiqué pour le moment', chants: 'récitations', locations: 'lieux' },
+  profile: { ...en.profile, open: 'Ouvrir le profil', signedOutBody: 'Le tableau de bord est accessible sans compte. Connectez-vous pour associer vos récitations à votre nom.' },
+  errors: { loadFailed: 'Impossible de charger les données', retry: 'Réessayer' },
+};

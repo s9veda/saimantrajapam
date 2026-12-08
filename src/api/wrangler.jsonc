@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "saimantrajapam-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-11-07",
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "saimantrajapam-api.s9veda.org", "custom_domain": true },
+    { "pattern": "app.s9veda.org/api/*", "zone_name": "s9veda.org" }
+  ]
+}

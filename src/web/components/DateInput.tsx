@@ -1,0 +1,238 @@
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, ViewStyle, TouchableOpacity } from 'react-native';
+import { Modal } from './Modal';
+import { Ionicons } from '@expo/vector-icons';
+import { colors } from '@/lib/theme';
+import { adjustDate, clampDate } from '@/lib/date';
+import { useTranslation } from '@/i18n';
+
+interface DateInputProps {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  required?: boolean;
+  error?: string;
+  minDate?: string;
+  maxDate?: string;
+  style?: ViewStyle;
+}
+
+export function DateInput({
+  label,
+  value,
+  onChange,
+  placeholder,
+  required = false,
+  error,
+  minDate,
+  maxDate,
+  style,
+}: DateInputProps) {
+  const { t, locale } = useTranslation();
+  const [showModal, setShowModal] = useState(false);
+  const [pickerDate, setPickerDate] = useState(value || new Date().toISOString().slice(0, 10));
+  const minimum = minDate || '2000-01-01';
+  const maximum = maxDate || new Date().toISOString().slice(0, 10);
+  const [year, month, day] = pickerDate.split('-').map(Number);
+
+  const handleConfirm = () => {
+    onChange(pickerDate);
+    setShowModal(false);
+  };
+
+  const displayValue = value || placeholder || t('datePicker.selectDate');
+
+  const openPicker = () => {
+    setPickerDate(clampDate(value || new Date().toISOString().slice(0, 10), minimum, maximum));
+    setShowModal(true);
+  };
+
+  const changeDate = (field: 'year' | 'month' | 'day', amount: number) => {
+    setPickerDate((current) => adjustDate(current, field, amount, minimum, maximum));
+  };
+  const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+  return (
+    <View style={[styles.container, style]}>
+      <Text style={[styles.label, error && styles.labelError]}>
+        {label} {required && <Text style={styles.required}>*</Text>}
+      </Text>
+      <TouchableOpacity
+        style={[styles.selectButton, error && styles.selectError]}
+        onPress={openPicker}
+        activeOpacity={0.8}
+      >
+        <Text style={[
+          styles.selectText,
+          value ? styles.selectTextSelected : styles.selectTextPlaceholder
+        ]}>
+          {displayValue}
+        </Text>
+        <Ionicons name="calendar" size={20} color={colors.muted} />
+      </TouchableOpacity>
+      {error && <Text style={styles.errorText}>{error}</Text>}
+
+      <Modal
+        visible={showModal}
+        onClose={() => setShowModal(false)}
+        title={label}
+        actionButton={{ title: t('datePicker.done'), onPress: handleConfirm, variant: 'primary' }}
+      >
+        <View style={styles.pickerContainer}>
+          <View style={styles.pickerRow}>
+            <View style={styles.pickerColumn}>
+              <Text style={styles.pickerLabel}>{t('datePicker.year')}</Text>
+              <View style={styles.pickerButtons}>
+                <TouchableOpacity
+                  style={styles.pickerButton}
+                  onPress={() => changeDate('year', -1)}
+                  disabled={year <= Number(minimum.slice(0, 4))}
+                >
+                  <Ionicons name="chevron-up" size={24} color={colors.saffron} />
+                </TouchableOpacity>
+                <Text style={styles.pickerValue}>{year}</Text>
+                <TouchableOpacity
+                  style={styles.pickerButton}
+                  onPress={() => changeDate('year', 1)}
+                  disabled={year >= Number(maximum.slice(0, 4))}
+                >
+                  <Ionicons name="chevron-down" size={24} color={colors.saffron} />
+                </TouchableOpacity>
+              </View>
+            </View>
+            <View style={styles.pickerColumn}>
+              <Text style={styles.pickerLabel}>{t('datePicker.month')}</Text>
+              <View style={styles.pickerButtons}>
+                <TouchableOpacity
+                  style={styles.pickerButton}
+                  onPress={() => changeDate('month', -1)}
+                >
+                  <Ionicons name="chevron-up" size={24} color={colors.saffron} />
+                </TouchableOpacity>
+                <Text style={styles.pickerValue}>{new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2020, month - 1, 1)))}</Text>
+                <TouchableOpacity
+                  style={styles.pickerButton}
+                  onPress={() => changeDate('month', 1)}
+                >
+                  <Ionicons name="chevron-down" size={24} color={colors.saffron} />
+                </TouchableOpacity>
+              </View>
+            </View>
+            <View style={styles.pickerColumn}>
+              <Text style={styles.pickerLabel}>{t('datePicker.day')}</Text>
+              <View style={styles.pickerButtons}>
+                <TouchableOpacity
+                  style={styles.pickerButton}
+                  onPress={() => changeDate('day', -1)}
+                  disabled={day <= 1}
+                >
+                  <Ionicons name="chevron-up" size={24} color={colors.saffron} />
+                </TouchableOpacity>
+                <Text style={styles.pickerValue}>{String(day).padStart(2, '0')}</Text>
+                <TouchableOpacity
+                  style={styles.pickerButton}
+                  onPress={() => changeDate('day', 1)}
+                  disabled={day >= maxDay}
+                >
+                  <Ionicons name="chevron-down" size={24} color={colors.saffron} />
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+}
+
+
+const styles = StyleSheet.create({
+  container: {
+    marginBottom: 16,
+    width: '100%',
+  },
+  label: {
+    fontSize: 14,
+    marginBottom: 8,
+    color: colors.ink,
+    fontFamily: 'Inter_400Regular',
+  },
+  labelError: {
+    color: colors.error,
+  },
+  required: {
+    color: colors.error,
+  },
+  selectButton: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
+    shadowColor: colors.ink,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.02,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  selectError: {
+    borderColor: colors.error,
+  },
+  selectText: {
+    fontSize: 14,
+    fontFamily: 'Inter_400Regular',
+    flex: 1,
+  },
+  selectTextSelected: {
+    color: colors.ink,
+  },
+  selectTextPlaceholder: {
+    color: colors.muted,
+  },
+  errorText: {
+    color: colors.error,
+    fontSize: 12,
+    marginTop: 4,
+    fontFamily: 'Inter_400Regular',
+  },
+  pickerContainer: {
+    padding: 16,
+  },
+  pickerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+  },
+  pickerColumn: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  pickerLabel: {
+    fontSize: 12,
+    color: colors.muted,
+    marginBottom: 8,
+    fontFamily: 'Inter_400Regular',
+  },
+  pickerButtons: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 12,
+  },
+  pickerButton: {
+    padding: 8,
+    minWidth: 48,
+    alignItems: 'center',
+  },
+  pickerValue: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.ink,
+    fontFamily: 'Inter_700Bold',
+    minWidth: 60,
+    textAlign: 'center',
+  },
+});

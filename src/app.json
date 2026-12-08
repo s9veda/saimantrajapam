@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Sai Mantra Japam",
+    "slug": "saimantrajapam",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./web/assets/mantra-icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "saimantrajapam",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.s9veda.saimantrajapam",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.s9veda.saimantrajapam",
+      "adaptiveIcon": {
+        "backgroundColor": "#21483B",
+        "foregroundImage": "./web/assets/mantra-android-foreground.png",
+        "monochromeImage": "./web/assets/mantra-android-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server",
+      "bundler": "metro",
+      "favicon": "./web/assets/mantra-favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "root": "web/app"
+        }
+      ],
+      "expo-asset",
+      "expo-localization",
+      "expo-font",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c9ee4c67-552f-48e9-bb4a-40ae16ed3bff"
+      }
+    },
+    "owner": "s9veda",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
