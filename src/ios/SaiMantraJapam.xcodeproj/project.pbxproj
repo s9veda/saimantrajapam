@@ -7,31 +7,31 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0160CB2ABDF448EC6B6C4AFB /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B047CD5688F77FF5EEF1ABC /* ExpoModulesProvider.swift */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		18E9269B333364822EC5052F /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1FC0C905255F3B1A08EAF3 /* ExpoModulesProvider.swift */; };
+		38D0A9D5F2ACFA6676C37020 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FF536F2B354E04B504787471 /* PrivacyInfo.xcprivacy */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
+		AB871C47D28D03A998ADC3E8 /* libPods-SaiMantraJapam.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F13A3B3148680BD2C5C7D18 /* libPods-SaiMantraJapam.a */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		EB0AF32F921FD444D7F0EC64 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 653E1369DD6F76E6627BE38B /* PrivacyInfo.xcprivacy */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748432D0307B40044C1D9 /* SceneDelegate.swift */; };
-		F6EB023C945A1D0E7C444C23 /* libPods-SaiMantraJapam.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 88923DDD6D5681044600E626 /* libPods-SaiMantraJapam.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		13B07F961A680F5B00A75B9A /* SaiMantraJapam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SaiMantraJapam.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = SaiMantraJapam/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = SaiMantraJapam/Info.plist; sourceTree = "<group>"; };
-		653E1369DD6F76E6627BE38B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = SaiMantraJapam/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		86F0583F9603F5F6ACF83FC3 /* Pods-SaiMantraJapam.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SaiMantraJapam.debug.xcconfig"; path = "Target Support Files/Pods-SaiMantraJapam/Pods-SaiMantraJapam.debug.xcconfig"; sourceTree = "<group>"; };
-		88923DDD6D5681044600E626 /* libPods-SaiMantraJapam.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SaiMantraJapam.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		34DA6C41649B50BB62CDCDCE /* Pods-SaiMantraJapam.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SaiMantraJapam.release.xcconfig"; path = "Target Support Files/Pods-SaiMantraJapam/Pods-SaiMantraJapam.release.xcconfig"; sourceTree = "<group>"; };
+		4B047CD5688F77FF5EEF1ABC /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-SaiMantraJapam/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		9F13A3B3148680BD2C5C7D18 /* libPods-SaiMantraJapam.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SaiMantraJapam.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = SaiMantraJapam/SplashScreen.storyboard; sourceTree = "<group>"; };
-		AE1FC0C905255F3B1A08EAF3 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-SaiMantraJapam/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		C5ED335AA5ECE6F156162AE8 /* Pods-SaiMantraJapam.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SaiMantraJapam.release.xcconfig"; path = "Target Support Files/Pods-SaiMantraJapam/Pods-SaiMantraJapam.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = SaiMantraJapam/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748432D0307B40044C1D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = SaiMantraJapam/SceneDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* SaiMantraJapam-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "SaiMantraJapam-Bridging-Header.h"; path = "SaiMantraJapam/SaiMantraJapam-Bridging-Header.h"; sourceTree = "<group>"; };
+		F31643A9967D2B363756469E /* Pods-SaiMantraJapam.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SaiMantraJapam.debug.xcconfig"; path = "Target Support Files/Pods-SaiMantraJapam/Pods-SaiMantraJapam.debug.xcconfig"; sourceTree = "<group>"; };
+		FF536F2B354E04B504787471 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = SaiMantraJapam/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -39,7 +39,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F6EB023C945A1D0E7C444C23 /* libPods-SaiMantraJapam.a in Frameworks */,
+				AB871C47D28D03A998ADC3E8 /* libPods-SaiMantraJapam.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -56,36 +56,26 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				653E1369DD6F76E6627BE38B /* PrivacyInfo.xcprivacy */,
+				FF536F2B354E04B504787471 /* PrivacyInfo.xcprivacy */,
 			);
 			name = SaiMantraJapam;
+			sourceTree = "<group>";
+		};
+		1C1FCEA3056A0502929EE514 /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				92F2D42B19FA7EF435009D67 /* SaiMantraJapam */,
+			);
+			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				88923DDD6D5681044600E626 /* libPods-SaiMantraJapam.a */,
+				9F13A3B3148680BD2C5C7D18 /* libPods-SaiMantraJapam.a */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		3EF7C1A4E628A366EDE4ED75 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				86F0583F9603F5F6ACF83FC3 /* Pods-SaiMantraJapam.debug.xcconfig */,
-				C5ED335AA5ECE6F156162AE8 /* Pods-SaiMantraJapam.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
-			sourceTree = "<group>";
-		};
-		5961D239EE1DC8246757DBA2 /* ExpoModulesProviders */ = {
-			isa = PBXGroup;
-			children = (
-				8A0A389B4509F9E0EEBA4164 /* SaiMantraJapam */,
-			);
-			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -102,8 +92,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				3EF7C1A4E628A366EDE4ED75 /* Pods */,
-				5961D239EE1DC8246757DBA2 /* ExpoModulesProviders */,
+				AF26F7FF5BD3D940B197B84C /* Pods */,
+				1C1FCEA3056A0502929EE514 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -118,12 +108,22 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		8A0A389B4509F9E0EEBA4164 /* SaiMantraJapam */ = {
+		92F2D42B19FA7EF435009D67 /* SaiMantraJapam */ = {
 			isa = PBXGroup;
 			children = (
-				AE1FC0C905255F3B1A08EAF3 /* ExpoModulesProvider.swift */,
+				4B047CD5688F77FF5EEF1ABC /* ExpoModulesProvider.swift */,
 			);
 			name = SaiMantraJapam;
+			sourceTree = "<group>";
+		};
+		AF26F7FF5BD3D940B197B84C /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				F31643A9967D2B363756469E /* Pods-SaiMantraJapam.debug.xcconfig */,
+				34DA6C41649B50BB62CDCDCE /* Pods-SaiMantraJapam.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -143,14 +143,14 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "SaiMantraJapam" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				17BACA946D500CD49640E5DD /* [Expo] Configure project */,
+				D4F2AF358B1DF74A4E02DA16 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				73A3D36C99D34D18AB9CFD6B /* [Expo Dev Launcher] Strip Local Network Keys for Release */,
-				C750C1871F7E799465462C20 /* [CP] Embed Pods Frameworks */,
+				736E728726114F9CA20D2B0C /* [Expo Dev Launcher] Strip Local Network Keys for Release */,
+				90ACE739D3D7F6A270C17760 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -200,7 +200,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				EB0AF32F921FD444D7F0EC64 /* PrivacyInfo.xcprivacy in Resources */,
+				38D0A9D5F2ACFA6676C37020 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,31 +246,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		17BACA946D500CD49640E5DD /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/.xcode.env",
-				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/SaiMantraJapam/SaiMantraJapam.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-SaiMantraJapam/expo-configure-project.sh",
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-SaiMantraJapam/ExpoModulesProvider.swift",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-SaiMantraJapam/expo-configure-project.sh\"\n";
-		};
-		73A3D36C99D34D18AB9CFD6B /* [Expo Dev Launcher] Strip Local Network Keys for Release */ = {
+		736E728726114F9CA20D2B0C /* [Expo Dev Launcher] Strip Local Network Keys for Release */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -296,6 +272,7 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/ExpoFileSystem/ExpoFileSystem_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/ExpoLocalization/ExpoLocalization_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNCAsyncStorage/RNCAsyncStorage_resources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RNSVG/RNSVGFilters.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-cxxreact/React-cxxreact_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-timing/React-timing_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/expo-dev-launcher/EXDevLauncher.bundle",
@@ -308,6 +285,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoFileSystem_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoLocalization_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNCAsyncStorage_resources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNSVGFilters.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/React-cxxreact_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/React-timing_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXDevLauncher.bundle",
@@ -318,7 +296,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SaiMantraJapam/Pods-SaiMantraJapam-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C750C1871F7E799465462C20 /* [CP] Embed Pods Frameworks */ = {
+		90ACE739D3D7F6A270C17760 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -350,6 +328,30 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SaiMantraJapam/Pods-SaiMantraJapam-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		D4F2AF358B1DF74A4E02DA16 /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/SaiMantraJapam/SaiMantraJapam.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-SaiMantraJapam/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-SaiMantraJapam/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-SaiMantraJapam/expo-configure-project.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -359,7 +361,7 @@
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
 				F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */,
-				18E9269B333364822EC5052F /* ExpoModulesProvider.swift in Sources */,
+				0160CB2ABDF448EC6B6C4AFB /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -368,7 +370,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 86F0583F9603F5F6ACF83FC3 /* Pods-SaiMantraJapam.debug.xcconfig */;
+			baseConfigurationReference = F31643A9967D2B363756469E /* Pods-SaiMantraJapam.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -405,7 +407,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C5ED335AA5ECE6F156162AE8 /* Pods-SaiMantraJapam.release.xcconfig */;
+			baseConfigurationReference = 34DA6C41649B50BB62CDCDCE /* Pods-SaiMantraJapam.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
