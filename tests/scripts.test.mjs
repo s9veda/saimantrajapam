@@ -211,7 +211,11 @@ test('npm app commands select the corresponding environment and platform', () =>
     for (const platform of ['web', 'ios', 'android']) {
       writeFileSync(join(dir, 'env', `.dev.vars.${platform}`), `EXPO_PUBLIC_API_BASE_URL=https://${platform}.example\n`);
     }
-    writeFileSync(join(dir, 'env', '.prod.vars.web'), 'EXPO_PUBLIC_API_BASE_URL=https://prod-web.example\n');
+    writeFileSync(join(dir, 'env', '.prod.vars.web'), [
+      'EXPO_PUBLIC_API_BASE_URL=https://prod-web.example',
+      'EXPO_PUBLIC_SAICOMMONS_API_URL=https://auth.example',
+      'EXPO_PUBLIC_SAICOMMONS_API_KEY=public-key',
+    ].join('\n') + '\n');
     const log = join(dir, 'calls');
     writeFileSync(join(dir, 'bin', 'expo'), `#!/usr/bin/env node
 import { writeFileSync } from 'node:fs';

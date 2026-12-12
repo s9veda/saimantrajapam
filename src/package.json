@@ -7,7 +7,7 @@
     "@expo-google-fonts/inter": "^0.4.2",
     "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
-    "@saicommons/drawer": "file:vendor/saicommons-drawer-0.1.1-localization-v2.tgz",
+    "@saicommons/drawer": "file:vendor/saicommons-drawer-0.1.2.tgz",
     "expo": "~58.0.21",
     "expo-asset": "~58.0.18",
     "expo-constants": "~58.0.13",
@@ -42,7 +42,7 @@
     "web": "node ../scripts/app-env.mjs .dev.vars --platform web expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "export:web": "node ../scripts/app-env.mjs .prod.vars --platform web expo export -p web",
+    "export:web": "node ../scripts/app-env.mjs .prod.vars --platform web --require EXPO_PUBLIC_API_BASE_URL,EXPO_PUBLIC_SAICOMMONS_API_URL,EXPO_PUBLIC_SAICOMMONS_API_KEY expo export -p web",
     "eas-build-post-install": "node eas-app-env.cjs"
   }
 }

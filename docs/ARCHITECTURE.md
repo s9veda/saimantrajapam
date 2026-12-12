@@ -27,7 +27,7 @@ Queries go through Turso's HTTP pipeline API (`turso.ts`).
 ## Web on Cloudflare
 `expo export -p web` from `src/` → `src/dist/client` (static assets) + `src/dist/server` (SSR render, routes manifest).
 `src/cloudflare/server.mjs` wires `createRequestHandler({build:'./server'})`; `src/web/wrangler.jsonc` uploads server files
-as CommonJS (`.js`) / Text (`.json`) modules because the adapter loads them with dynamic `import()`.
+as CommonJS (`.js`) / Text (`.json`) modules because the adapter loads them with dynamic `import()`, and routes `saimantrajapam.s9veda.org/*` and `app.s9veda.org/*` (zone `s9veda.org`) to the `saimantrajapam-web` Worker. Both web (`saimantrajapam-web`) and API (`saimantrajapam-api`) run on Cloudflare Workers.
 
 ## Known limitations
 - SSR always renders English; the chosen locale applies after hydration.

@@ -9,13 +9,19 @@
     "scheme": "saimantrajapam",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.s9veda.saimantrajapam",
+      "bundleIdentifier": "org.s9veda.saimantrajapam",
+      "entitlements": {
+        "keychain-access-groups": [
+          "$(AppIdentifierPrefix)org.s9veda.saimantrajapam",
+          "$(AppIdentifierPrefix)org.s9veda.shared"
+        ]
+      },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.s9veda.saimantrajapam",
+      "package": "org.s9veda.saimantrajapam",
       "adaptiveIcon": {
         "backgroundColor": "#21483B",
         "foregroundImage": "./web/assets/mantra-android-foreground.png",
@@ -38,7 +44,8 @@
       "expo-asset",
       "expo-localization",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      "@saicommons/drawer"
     ],
     "extra": {
       "router": {

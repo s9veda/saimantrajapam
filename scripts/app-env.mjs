@@ -6,17 +6,25 @@ import { parseEnv } from 'node:util';
 
 const [file, ...commandLine] = process.argv.slice(2);
 let platform;
-if (commandLine[0] === '--platform') {
-  commandLine.shift();
-  platform = commandLine.shift();
-  if (!['web', 'ios', 'android'].includes(platform)) {
-    console.error('Platform must be web, ios, or android.');
-    process.exit(1);
+let requiredVars = [];
+while (commandLine.length) {
+  if (commandLine[0] === '--platform') {
+    commandLine.shift();
+    platform = commandLine.shift();
+    if (!['web', 'ios', 'android'].includes(platform)) {
+      console.error('Platform must be web, ios, or android.');
+      process.exit(1);
+    }
+  } else if (commandLine[0] === '--require') {
+    commandLine.shift();
+    requiredVars = (commandLine.shift() || '').split(',').map((name) => name.trim()).filter(Boolean);
+  } else {
+    break;
   }
 }
 const [command, ...args] = commandLine;
 if (!['.dev.vars', '.prod.vars'].includes(file) || !command) {
-  console.error('Usage: node scripts/app-env.mjs .dev.vars|.prod.vars [--platform web|ios|android] command [args...]');
+  console.error('Usage: node scripts/app-env.mjs .dev.vars|.prod.vars [--platform web|ios|android] [--require VAR1,VAR2] command [args...]');
   process.exit(1);
 }
 
@@ -48,6 +56,14 @@ const publicNames = [
 ];
 const env = { ...process.env, EXPO_NO_DOTENV: '1' };
 for (const name of publicNames) env[name] = vars[name] ?? '';
+if (vars.EXPO_PUBLIC_ANDROID_SSO_SHA256) {
+  env.EXPO_PUBLIC_ANDROID_SSO_SHA256 = vars.EXPO_PUBLIC_ANDROID_SSO_SHA256;
+}
+const missing = requiredVars.filter((name) => !env[name] || !String(env[name]).trim());
+if (missing.length) {
+  console.error(`Missing required environment variables for ${file}${platform ? ` (${platform})` : ''}: ${missing.join(', ')}`);
+  process.exit(1);
+}
 
 const result = spawnSync(command, args, { stdio: 'inherit', env });
 if (result.error) {

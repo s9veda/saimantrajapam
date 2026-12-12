@@ -38,11 +38,24 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# A previous prebuild lived at the repo root. Platform projects now live in src/ios and src/android.
-/ios
-/android
+# Generated native platform projects (Continuous Native Generation) and src build artifacts
+/src/ios
+/src/android
+/src/.expo
+/src/dist
+
+# Wrangler and environment configuration (both env/ and nested api/web locations)
 .wrangler/
 .dev.vars
 .dev.vars.*
 .prod.vars
 .prod.vars.*
+/env/*.vars
+!/env/.env.vars.example
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3

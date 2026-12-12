@@ -29,6 +29,9 @@ if (!config || keys.some((key) => typeof config[key] !== 'string')) {
   console.error(`${name} contains invalid app configuration.`);
   process.exit(1);
 }
+if (typeof config.EXPO_PUBLIC_ANDROID_SSO_SHA256 === 'string' && config.EXPO_PUBLIC_ANDROID_SSO_SHA256) {
+  keys.push('EXPO_PUBLIC_ANDROID_SSO_SHA256');
+}
 for (const key of keys) {
   const result = spawnSync('set-env', [key, config[key]], { stdio: 'inherit' });
   if (result.error || result.signal || result.status !== 0) {

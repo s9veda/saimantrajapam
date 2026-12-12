@@ -9,6 +9,6 @@ Functional scope is inherited from `sainamjapa` (Netlify + Supabase web app and 
 5. **Profile drawer** — login/logout, language selection, App Store review access (email+password, enabled when configured in Sai Commons and the app).
 6. **Localization** — English, Spanish, Hindi; web URLs `/en|/es|/hi/...` still work.
 7. **Platforms** — iOS, Android, web (SSR) from one codebase.
-8. **Hosting** — web on Cloudflare Workers; API on a separate Cloudflare Worker.
+8. **Hosting** — both web (`saimantrajapam.s9veda.org` / `app.s9veda.org`) and API (`saimantrajapam-api.s9veda.org`) are served by Cloudflare Workers.
 
 Sai Commons owns sessions and OTPs. The chants API does not authenticate submitted attribution fields and must not expose raw backend errors to clients.
