@@ -11,12 +11,14 @@
         "simulator": true
       },
       "env": {
+        "EXPO_NO_DOTENV": "1",
         "EXPO_PUBLIC_API_BASE_URL": "https://saimantrajapam-api.s9veda.org"
       }
     },
     "preview": {
       "distribution": "internal",
       "env": {
+        "EXPO_NO_DOTENV": "1",
         "EXPO_PUBLIC_API_BASE_URL": "https://saimantrajapam-api.s9veda.org"
       }
     },
