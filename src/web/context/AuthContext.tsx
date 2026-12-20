@@ -1,21 +1,29 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { loadToken, readSsoPresenceMarker, setToken, subscribeSsoSync } from '@saicommons/drawer';
-import { SaiCommonsApiError, saicommonsApi, setSaiCommonsToken } from '@/services/saicommons';
-import type { SaiCommonsUser } from '@/types';
+import {
+  ApiError,
+  getSession,
+  loadToken,
+  logout as drawerLogout,
+  readSsoPresenceMarker,
+  setToken,
+  subscribeSsoSync,
+  type User,
+} from '@saicommons/drawer';
+import '@/services/saicommons';
 
 interface AuthContextType {
-  user: SaiCommonsUser | null;
+  user: User | null;
   loading: boolean;
-  completeSharedSignIn: (user: SaiCommonsUser, token: string) => Promise<void>;
+  completeSharedSignIn: (user: User, token: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<SaiCommonsUser | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const userRef = useRef<SaiCommonsUser | null>(null);
+  const userRef = useRef<User | null>(null);
   const ssoMarkerRef = useRef<string | null>(null);
   const syncingRef = useRef(false);
 
@@ -23,15 +31,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     userRef.current = user;
   }, [user]);
 
-  const restoreCurrentSession = useCallback(async (options?: { skipAuth?: boolean }): Promise<SaiCommonsUser | null> => {
+  const restoreCurrentSession = useCallback(async (options?: { skipAuth?: boolean }): Promise<User | null> => {
     const token = options?.skipAuth ? null : await loadToken();
-    setSaiCommonsToken(token);
     const marker = await readSsoPresenceMarker();
     if (!token && !marker) {
       ssoMarkerRef.current = null;
       return null;
     }
-    const session = await saicommonsApi.session({ skipAuth: options?.skipAuth || !token });
+    const session = await getSession({ skipAuth: options?.skipAuth || !token });
     ssoMarkerRef.current = await readSsoPresenceMarker();
     return session.user;
   }, []);
@@ -43,8 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const nextUser = await restoreCurrentSession();
         if (active) setUser(nextUser);
       } catch (error) {
-        if (error instanceof SaiCommonsApiError && error.status === 401) {
-          setSaiCommonsToken(null);
+        if (error instanceof ApiError && error.status === 401) {
           await setToken(null);
           ssoMarkerRef.current = null;
           if (active) setUser(null);
@@ -70,7 +76,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!currentMarker) {
           if (ssoMarkerRef.current !== null) {
             ssoMarkerRef.current = null;
-            setSaiCommonsToken(null);
             await setToken(null);
             setUser(null);
           }
@@ -81,8 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(nextUser);
       })()
         .catch(async (error) => {
-          if (error instanceof SaiCommonsApiError && error.status === 401) {
-            setSaiCommonsToken(null);
+          if (error instanceof ApiError && error.status === 401) {
             await setToken(null);
             ssoMarkerRef.current = null;
             setUser(null);
@@ -94,21 +98,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, [restoreCurrentSession]);
 
-  const completeSharedSignIn = useCallback<AuthContextType['completeSharedSignIn']>(async (user, token) => {
+  const completeSharedSignIn = useCallback<AuthContextType['completeSharedSignIn']>(async (nextUser, token) => {
     await setToken(token);
-    setSaiCommonsToken(token);
     ssoMarkerRef.current = await readSsoPresenceMarker();
-    setUser(user);
+    setUser(nextUser);
   }, []);
 
   const logout = useCallback(async () => {
     try {
-      await saicommonsApi.logout();
+      await drawerLogout();
     } catch {
-      // Clear local session even if the logout request fails.
+      await setToken(null);
     }
-    await setToken(null);
-    setSaiCommonsToken(null);
     ssoMarkerRef.current = null;
     setUser(null);
   }, []);

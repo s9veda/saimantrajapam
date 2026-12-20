@@ -39,6 +39,7 @@ function renderDialogIdentity(user, locale) {
     '@/context/AppContext': { useApp: () => ({}) },
     '@/context/AuthContext': { useAuth: () => ({ user }) },
     '@/i18n': { useTranslation: () => ({ t: (key) => t(locale, key) }) },
+    '@/lib/date': { todayIso: () => '2026-01-01' },
     '@/lib/theme': { colors: {} },
     '../../assets/bg.jpg': 1,
   };

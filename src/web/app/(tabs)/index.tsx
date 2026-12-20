@@ -10,22 +10,21 @@ import { Modal } from '@/components/Modal';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/i18n';
+import { todayIso } from '@/lib/date';
 import { colors } from '@/lib/theme';
-
-const todayString = () => new Date().toISOString().split('T')[0];
 
 export default function DashboardScreen() {
   const { t } = useTranslation();
   const { aggregateData, loading, error, refreshData, submitJapam } = useApp();
   const { user } = useAuth();
   const [showSubmit, setShowSubmit] = useState(false);
-  const [date, setDate] = useState(todayString());
+  const [date, setDate] = useState(todayIso());
   const [count, setCount] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const openSubmit = () => {
-    setDate(todayString());
+    setDate(todayIso());
     setSubmitError('');
     setShowSubmit(true);
   };
@@ -36,7 +35,7 @@ export default function DashboardScreen() {
       setSubmitError(t('submit.required'));
       return;
     }
-    if (date > todayString()) {
+    if (date > todayIso()) {
       setSubmitError(t('submit.dateFuture'));
       return;
     }
@@ -63,7 +62,7 @@ export default function DashboardScreen() {
             <Image source={require('../../assets/bg.jpg')} style={styles.photo} resizeMode="cover" />
           </Card>
 
-          <Card variant="dashboard" style={styles.totalCard}>
+          <Card style={styles.totalCard}>
             <Text style={styles.totalLabel}>{t('dashboard.totalCount')}</Text>
             <Text style={styles.totalValue}>{(aggregateData?.total ?? 0).toLocaleString()}</Text>
           </Card>
@@ -102,7 +101,7 @@ export default function DashboardScreen() {
         <Text style={styles.submitIdentity}>
           {t('submit.loggingInAs').replace('{name}', user?.name ?? t('submit.anonymousUser'))}
         </Text>
-        <DateInput label={t('submit.dateLabel')} value={date} onChange={setDate} required maxDate={todayString()} />
+        <DateInput label={t('submit.dateLabel')} value={date} onChange={setDate} required maxDate={todayIso()} />
         <FormInput
           label={t('submit.countLabel')}
           value={count}

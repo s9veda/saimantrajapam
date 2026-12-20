@@ -1,15 +1,14 @@
 import React, { ReactNode, isValidElement, cloneElement } from 'react';
-import { Pressable, Text, View, StyleSheet, ViewStyle, TextStyle } from 'react-native';
+import { Pressable, Text, View, StyleSheet, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors } from '@/lib/theme';
 
 interface ButtonProps extends React.ComponentPropsWithoutRef<typeof Pressable> {
-  variant?: 'primary' | 'secondary' | 'outline';
+  variant?: 'primary' | 'outline';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
   children: ReactNode;
   style?: ViewStyle;
-  textStyle?: TextStyle;
 }
 
 const sizeStyles = {
@@ -20,19 +19,16 @@ const sizeStyles = {
 
 const gradientColors = {
   primary: [colors.saffron, colors.saffronSoft] as const,
-  secondary: [colors.forest, colors.forest] as const,
   outline: ['transparent', 'transparent'] as const,
 };
 
 const textColors = {
   primary: colors.white,
-  secondary: colors.white,
   outline: colors.saffron,
 };
 
 const borderStyles = {
   primary: { borderWidth: 0 },
-  secondary: { borderWidth: 0 },
   outline: { borderWidth: 2, borderColor: colors.saffron },
 };
 
@@ -42,7 +38,6 @@ export function Button({
   loading = false,
   children,
   style,
-  textStyle,
   disabled,
   onPress,
   ...props
@@ -62,7 +57,6 @@ export function Button({
         <Text style={[
           styles.buttonText,
           { fontSize: currentSizeStyles.fontSize, fontWeight: '700' as const, color: currentTextColor },
-          textStyle,
         ]}>
           Loading...
         </Text>
@@ -81,7 +75,6 @@ export function Button({
             <Text style={[
               styles.buttonText,
               { fontSize: currentSizeStyles.fontSize, fontWeight: '700' as const, color: currentTextColor },
-              textStyle,
             ]}>
               {child}
             </Text>

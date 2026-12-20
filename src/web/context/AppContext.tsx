@@ -22,19 +22,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const refreshData = useCallback(async () => {
+  const loadChantData = useCallback(async (isActive: () => boolean = () => true) => {
     setLoading(true);
     setError(null);
     const [res, mine] = await Promise.all([
       api.fetchAggregates(),
       api.fetchUserDaily(userId),
     ]);
+    if (!isActive()) return;
     if (res.ok) setAggregateData(res.data);
     else setError(res.error);
     if (mine.ok) setMyDaily(mine.data.daily);
-    else setError(mine.error);
+    else {
+      setMyDaily([]);
+      setError(mine.error);
+    }
     setLoading(false);
   }, [userId]);
+
+  const refreshData = useCallback(() => loadChantData(), [loadChantData]);
 
   const submitJapam = useCallback(
     async (date: string, count: number) => {
@@ -50,21 +56,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      api.fetchAggregates(),
-      api.fetchUserDaily(userId),
-    ]).then(([res, mine]) => {
-      if (!active) return;
-      if (res.ok) setAggregateData(res.data);
-      else setError(res.error);
-      setMyDaily(mine.ok ? mine.data.daily : []);
-      if (!mine.ok) setError(mine.error);
-      setLoading(false);
-    });
+    void loadChantData(() => active);
     return () => {
       active = false;
     };
-  }, [userId]);
+  }, [loadChantData]);
 
   const value = useMemo(
     () => ({ aggregateData, myDaily, loading, error, refreshData, submitJapam }),

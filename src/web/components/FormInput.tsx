@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TextInput, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
+import { View, TextInput, Text, StyleSheet } from 'react-native';
 import { colors } from '@/lib/theme';
 
 interface FormInputProps {
@@ -9,16 +9,6 @@ interface FormInputProps {
   placeholder?: string;
   keyboardType?: 'default' | 'numeric' | 'decimal-pad' | 'email-address' | 'phone-pad';
   required?: boolean;
-  error?: string;
-  style?: ViewStyle;
-  inputStyle?: TextStyle;
-  labelStyle?: TextStyle;
-  maxLength?: number;
-  editable?: boolean;
-  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
-  secureTextEntry?: boolean;
-  autoComplete?: 'email' | 'one-time-code' | 'password' | 'name' | 'off';
-  onSubmitEditing?: () => void;
 }
 
 export function FormInput({
@@ -28,37 +18,21 @@ export function FormInput({
   placeholder,
   keyboardType = 'default',
   required = false,
-  error,
-  style,
-  inputStyle,
-  labelStyle,
-  maxLength,
-  editable = true,
-  autoCapitalize = 'words',
-  secureTextEntry,
-  autoComplete,
-  onSubmitEditing,
 }: FormInputProps) {
   return (
-    <View style={[styles.container, style]}>
-      <Text style={[styles.label, labelStyle]}>
+    <View style={styles.container}>
+      <Text style={styles.label}>
         {label} {required && <Text style={styles.required}>*</Text>}
       </Text>
       <TextInput
-        style={[styles.input, error && styles.inputError, inputStyle]}
+        style={styles.input}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
         keyboardType={keyboardType}
-        maxLength={maxLength}
-        editable={editable}
-        autoCapitalize={autoCapitalize}
-        secureTextEntry={secureTextEntry}
-        autoComplete={autoComplete}
-        onSubmitEditing={onSubmitEditing}
+        autoCapitalize="words"
         autoCorrect={false}
       />
-      {error && <Text style={styles.errorText}>{error}</Text>}
     </View>
   );
 }
@@ -92,14 +66,5 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.02,
     shadowRadius: 0,
     elevation: 0,
-  },
-  inputError: {
-    borderColor: colors.error,
-  },
-  errorText: {
-    color: colors.error,
-    fontSize: 12,
-    marginTop: 4,
-    fontFamily: 'Inter_400Regular',
   },
 });

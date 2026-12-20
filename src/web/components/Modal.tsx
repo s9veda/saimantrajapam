@@ -14,10 +14,10 @@ interface ModalProps {
     title: string;
     onPress: () => void;
     loading?: boolean;
-    variant?: 'primary' | 'secondary';
+    variant?: 'primary' | 'outline';
   };
   message?: string;
-  messageType?: 'success' | 'error' | 'info';
+  messageType?: 'error';
 }
 
 export function Modal({
@@ -27,16 +27,10 @@ export function Modal({
   children,
   actionButton,
   message,
-  messageType = 'info',
+  messageType = 'error',
 }: ModalProps) {
   const { t } = useTranslation();
   if (!visible) return null;
-
-  const messageColors = {
-    success: colors.forest,
-    error: colors.error,
-    info: colors.muted,
-  };
 
   return (
     <RNModal
@@ -65,7 +59,7 @@ export function Modal({
             {children}
 
             {message ? (
-              <Text style={[styles.message, { color: messageColors[messageType] }]}>
+              <Text style={[styles.message, { color: messageType === 'error' ? colors.error : colors.muted }]}>
                 {message}
               </Text>
             ) : null}

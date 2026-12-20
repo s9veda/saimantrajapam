@@ -1,39 +1,31 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ViewStyle, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Modal } from './Modal';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '@/lib/theme';
-import { adjustDate, clampDate } from '@/lib/date';
+import { adjustDate, clampDate, daysInMonth, todayIso } from '@/lib/date';
 import { useTranslation } from '@/i18n';
 
 interface DateInputProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  placeholder?: string;
   required?: boolean;
-  error?: string;
-  minDate?: string;
   maxDate?: string;
-  style?: ViewStyle;
 }
 
 export function DateInput({
   label,
   value,
   onChange,
-  placeholder,
   required = false,
-  error,
-  minDate,
   maxDate,
-  style,
 }: DateInputProps) {
   const { t, locale } = useTranslation();
   const [showModal, setShowModal] = useState(false);
-  const [pickerDate, setPickerDate] = useState(value || new Date().toISOString().slice(0, 10));
-  const minimum = minDate || '2000-01-01';
-  const maximum = maxDate || new Date().toISOString().slice(0, 10);
+  const [pickerDate, setPickerDate] = useState(value || todayIso());
+  const minimum = '2000-01-01';
+  const maximum = maxDate || todayIso();
   const [year, month, day] = pickerDate.split('-').map(Number);
 
   const handleConfirm = () => {
@@ -41,25 +33,25 @@ export function DateInput({
     setShowModal(false);
   };
 
-  const displayValue = value || placeholder || t('datePicker.selectDate');
+  const displayValue = value || t('datePicker.selectDate');
 
   const openPicker = () => {
-    setPickerDate(clampDate(value || new Date().toISOString().slice(0, 10), minimum, maximum));
+    setPickerDate(clampDate(value || todayIso(), minimum, maximum));
     setShowModal(true);
   };
 
   const changeDate = (field: 'year' | 'month' | 'day', amount: number) => {
     setPickerDate((current) => adjustDate(current, field, amount, minimum, maximum));
   };
-  const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const maxDay = daysInMonth(year, month);
 
   return (
-    <View style={[styles.container, style]}>
-      <Text style={[styles.label, error && styles.labelError]}>
+    <View style={styles.container}>
+      <Text style={styles.label}>
         {label} {required && <Text style={styles.required}>*</Text>}
       </Text>
       <TouchableOpacity
-        style={[styles.selectButton, error && styles.selectError]}
+        style={styles.selectButton}
         onPress={openPicker}
         activeOpacity={0.8}
       >
@@ -71,7 +63,6 @@ export function DateInput({
         </Text>
         <Ionicons name="calendar" size={20} color={colors.muted} />
       </TouchableOpacity>
-      {error && <Text style={styles.errorText}>{error}</Text>}
 
       <Modal
         visible={showModal}
@@ -158,9 +149,6 @@ const styles = StyleSheet.create({
     color: colors.ink,
     fontFamily: 'Inter_400Regular',
   },
-  labelError: {
-    color: colors.error,
-  },
   required: {
     color: colors.error,
   },
@@ -179,9 +167,6 @@ const styles = StyleSheet.create({
     shadowRadius: 0,
     elevation: 0,
   },
-  selectError: {
-    borderColor: colors.error,
-  },
   selectText: {
     fontSize: 14,
     fontFamily: 'Inter_400Regular',
@@ -192,12 +177,6 @@ const styles = StyleSheet.create({
   },
   selectTextPlaceholder: {
     color: colors.muted,
-  },
-  errorText: {
-    color: colors.error,
-    fontSize: 12,
-    marginTop: 4,
-    fontFamily: 'Inter_400Regular',
   },
   pickerContainer: {
     padding: 16,

@@ -7,23 +7,15 @@ interface CardProps {
   children: React.ReactNode;
   style?: ViewStyle;
   padding?: number;
-  variant?: 'default' | 'dashboard' | 'map';
 }
 
-export function Card({ children, style, padding = 16, variant = 'default' }: CardProps) {
-  const backgroundStyles = {
-    default: { backgroundColor: colors.surface },
-    dashboard: { backgroundColor: colors.paper },
-    map: { backgroundColor: colors.surface },
-  };
-
+export function Card({ children, style, padding = 16 }: CardProps) {
   return (
     <LinearGradient
       colors={[colors.surface, colors.paper]}
       style={[
         styles.card,
         { padding },
-        backgroundStyles[variant],
         style,
       ]}
     >

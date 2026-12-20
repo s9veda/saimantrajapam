@@ -7,6 +7,7 @@ import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { DailyCount } from '@/types';
 import { useTranslation } from '@/i18n';
+import { screenStyles } from '@/lib/screenStyles';
 import { colors } from '@/lib/theme';
 
 export default function BreakdownScreen() {
@@ -18,17 +19,17 @@ export default function BreakdownScreen() {
   const daily = showMine ? myDaily : aggregateData?.daily ?? [];
 
   return (
-    <View style={styles.container}>
+    <View style={screenStyles.container}>
       <ScrollView
-        style={styles.scrollView}
+        style={screenStyles.scrollView}
         refreshControl={
           <RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.saffron]} />
         }
-        contentContainerStyle={styles.content}
+        contentContainerStyle={screenStyles.content}
       >
-        <LinearGradient colors={[colors.paper, colors.sage]} style={styles.gradientBg}>
-          <View style={styles.header}>
-            <Text style={styles.title}>{t('breakdown.title')}</Text>
+        <LinearGradient colors={[colors.paper, colors.sage]} style={screenStyles.gradientBg}>
+          <View style={screenStyles.header}>
+            <Text style={screenStyles.title}>{t('breakdown.title')}</Text>
           </View>
 
           <View style={styles.filter} accessibilityRole="tablist">
@@ -46,7 +47,7 @@ export default function BreakdownScreen() {
           </View>
 
           {daily.length > 0 && (
-            <Card variant="dashboard" style={styles.summaryCard}>
+            <Card style={styles.summaryCard}>
               <Text style={styles.summaryTitle}>{t('breakdown.summary')}</Text>
               <View style={styles.summaryRow}>
                 <View style={styles.summaryItem}>
@@ -69,15 +70,15 @@ export default function BreakdownScreen() {
             </Card>
           )}
 
-          <Card variant="dashboard" style={styles.breakdownCard}>
+          <Card style={styles.breakdownCard}>
             <Histogram data={daily as DailyCount[]} />
           </Card>
         </LinearGradient>
       </ScrollView>
 
       {error && !loading && (
-        <View style={styles.errorBanner}>
-          <Text style={styles.errorText}>{error}</Text>
+        <View style={screenStyles.errorBanner}>
+          <Text style={screenStyles.errorText}>{error}</Text>
         </View>
       )}
     </View>
@@ -85,31 +86,6 @@ export default function BreakdownScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.paper,
-  },
-  gradientBg: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: 20,
-    paddingTop: 28,
-    paddingBottom: 40,
-  },
-  header: {
-    marginBottom: 24,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: '700',
-    color: colors.forest,
-    textAlign: 'center',
-    fontFamily: 'Inter_700Bold',
-  },
   filter: {
     flexDirection: 'row',
     alignSelf: 'center',
@@ -170,19 +146,5 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.ink,
     fontFamily: 'Inter_700Bold',
-  },
-  errorBanner: {
-    padding: 16,
-    backgroundColor: colors.errorBg,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.errorLine,
-    margin: 20,
-  },
-  errorText: {
-    color: colors.error,
-    fontSize: 13,
-    textAlign: 'center',
-    fontFamily: 'Inter_400Regular',
   },
 });

@@ -6,6 +6,7 @@ import { MapComponent } from '@/components/MapComponent';
 import { Card } from '@/components/Card';
 import { useApp } from '@/context/AppContext';
 import { useTranslation } from '@/i18n';
+import { screenStyles } from '@/lib/screenStyles';
 import { colors } from '@/lib/theme';
 
 // The map is hidden from navigation; it opens only on web with ?map=1.
@@ -21,25 +22,25 @@ function MapContent() {
   const locations = aggregateData?.locations ?? [];
 
   return (
-    <View style={styles.container}>
+    <View style={screenStyles.container}>
       <ScrollView
-        style={styles.scrollView}
+        style={screenStyles.scrollView}
         refreshControl={
           <RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.saffron]} />
         }
-        contentContainerStyle={styles.content}
+        contentContainerStyle={screenStyles.content}
       >
-        <LinearGradient colors={[colors.paper, colors.sage]} style={styles.gradientBg}>
-          <View style={styles.header}>
-            <Text style={styles.title}>{t('map.title')}</Text>
+        <LinearGradient colors={[colors.paper, colors.sage]} style={screenStyles.gradientBg}>
+          <View style={screenStyles.header}>
+            <Text style={screenStyles.title}>{t('map.title')}</Text>
           </View>
 
-          <Card variant="map" style={styles.mapCard} padding={0}>
+          <Card style={styles.mapCard} padding={0}>
             <MapComponent locations={locations} t={t} />
           </Card>
 
           {locations.length > 0 && (
-            <Card variant="map" style={styles.summaryCard}>
+            <Card style={styles.summaryCard}>
               <Text style={styles.summaryTitle}>{t('map.locationSummary')}</Text>
               <View style={styles.summaryList}>
                 {locations.map((loc, index) => (
@@ -62,8 +63,8 @@ function MapContent() {
       </ScrollView>
 
       {error && !loading && (
-        <View style={styles.errorBanner}>
-          <Text style={styles.errorText}>{error}</Text>
+        <View style={screenStyles.errorBanner}>
+          <Text style={screenStyles.errorText}>{error}</Text>
         </View>
       )}
     </View>
@@ -71,31 +72,6 @@ function MapContent() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.paper,
-  },
-  gradientBg: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: 20,
-    paddingTop: 28,
-    paddingBottom: 40,
-  },
-  header: {
-    marginBottom: 24,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: '700',
-    color: colors.forest,
-    textAlign: 'center',
-    fontFamily: 'Inter_700Bold',
-  },
   mapCard: {
     borderRadius: 12,
     overflow: 'hidden',
@@ -144,19 +120,5 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.saffron,
     fontFamily: 'Inter_700Bold',
-  },
-  errorBanner: {
-    padding: 16,
-    backgroundColor: colors.errorBg,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.errorLine,
-    margin: 20,
-  },
-  errorText: {
-    color: colors.error,
-    fontSize: 13,
-    textAlign: 'center',
-    fontFamily: 'Inter_400Regular',
   },
 });
