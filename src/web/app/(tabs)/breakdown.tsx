@@ -27,7 +27,7 @@ export default function BreakdownScreen() {
         }
         contentContainerStyle={screenStyles.content}
       >
-        <LinearGradient colors={[colors.paper, colors.sage]} style={screenStyles.gradientBg}>
+        <LinearGradient colors={[colors.paper, colors.paper]} style={screenStyles.gradientBg}>
           <View style={screenStyles.header}>
             <Text style={screenStyles.title}>{t('breakdown.title')}</Text>
           </View>

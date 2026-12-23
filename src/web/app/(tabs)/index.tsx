@@ -57,7 +57,7 @@ export default function DashboardScreen() {
         refreshControl={<RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.saffron]} />}
         contentContainerStyle={styles.content}
       >
-        <LinearGradient colors={[colors.paper, colors.sage]} style={styles.gradient}>
+        <LinearGradient colors={[colors.paper, colors.paper]} style={styles.gradient}>
           <Card style={styles.photoCard} padding={0}>
             <Image source={require('../../assets/bg.jpg')} style={styles.photo} resizeMode="cover" />
           </Card>
