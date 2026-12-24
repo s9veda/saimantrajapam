@@ -179,6 +179,10 @@ Run `scripts/build-web.sh` to export the web app, or `scripts/deploy-web.sh` to 
 
 Run `scripts/build-ios.sh` or `scripts/build-android.sh` to create a production EAS cloud build. Each script uploads only its merged public settings to the corresponding project-scoped EAS production variable (`SAIMANTRAJAPAM_IOS_APP_CONFIG` or `SAIMANTRAJAPAM_ANDROID_APP_CONFIG`), then starts the build; the vars files and API secrets are not uploaded. Use these scripts for production builds rather than invoking EAS directly, and do not start concurrent builds for the same platform with different settings. Development and preview EAS builds continue to use their configured EAS environment. Run `scripts/deploy-ios.sh` or `scripts/deploy-android.sh` separately to submit a selected build to App Store Connect or Google Play. These require an Expo account, platform signing and store credentials; Google Play also requires an initial manual upload. Submitting does not necessarily release the app publicly: follow the store's review and rollout process. Arguments are forwarded to EAS CLI, except platform, profile, and local-build overrides, which the build scripts reject.
 
+For a local iOS production build without using the EAS build quota, run `bash scripts/build-ios-local.sh`. It loads `env/.prod.vars` and the iOS override and runs `eas build --platform ios --profile production --local`. EAS secret env vars are not injected into local builds, so the script supplies public vars from the env files; `src/eas-app-env.cjs` reads them because `EAS_BUILD_RUNNER=local-build-plugin`. Upload the IPA manually with Transporter, or run `bash scripts/deploy-ios.sh --path <ipa>`.
+
+For a local Android production build without using the EAS build quota, run `bash scripts/build-android-local.sh`. It loads `env/.prod.vars` and the Android override and runs `eas build --platform android --profile production --local`. It needs Android SDK, JDK, Gradle, and Expo login.
+
 ## Sign-in, management, and locales
 
 The header profile icon opens the shared Sai Commons drawer for email OTP

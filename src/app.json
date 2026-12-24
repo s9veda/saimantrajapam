@@ -45,7 +45,8 @@
       "expo-localization",
       "expo-font",
       "expo-secure-store",
-      "@saicommons/drawer"
+      "@saicommons/drawer",
+      "expo-status-bar"
     ],
     "extra": {
       "router": {

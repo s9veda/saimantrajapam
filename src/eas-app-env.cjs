@@ -1,6 +1,6 @@
 const { spawnSync } = require('node:child_process');
 
-if (process.env.EAS_BUILD !== 'true') {
+if (process.env.EAS_BUILD !== 'true' && process.env.EAS_BUILD !== '1') {
   console.error('The EAS app configuration hook requires an EAS build.');
   process.exit(1);
 }
@@ -12,20 +12,31 @@ if (!['ios', 'android'].includes(platform)) {
   process.exit(1);
 }
 const name = `SAIMANTRAJAPAM_${platform.toUpperCase()}_APP_CONFIG`;
+const rawConfig = process.env[name];
 let config;
-try {
-  config = JSON.parse(process.env[name] || '');
-} catch {
+if (rawConfig) {
+  try {
+    config = JSON.parse(rawConfig);
+  } catch {
+    console.error(`${name} must contain the uploaded app configuration.`);
+    process.exit(1);
+  }
+} else if (process.env.EAS_BUILD_RUNNER === 'local-build-plugin') {
+  config = { ...process.env };
+} else {
   console.error(`${name} must contain the uploaded app configuration.`);
   process.exit(1);
 }
 const keys = [
-  'EXPO_PUBLIC_API_BASE_URL',
+  'EXPO_PUBLIC_API_URL',
   'EXPO_PUBLIC_SAICOMMONS_API_URL',
   'EXPO_PUBLIC_SAICOMMONS_API_KEY',
   'EXPO_PUBLIC_ENABLE_REVIEW_LOGIN',
 ];
-if (!config || keys.some((key) => typeof config[key] !== 'string')) {
+if (config && typeof config === 'object' && !config.EXPO_PUBLIC_API_URL && typeof config.EXPO_PUBLIC_API_BASE_URL === 'string') {
+  config.EXPO_PUBLIC_API_URL = config.EXPO_PUBLIC_API_BASE_URL;
+}
+if (!config || typeof config !== 'object' || keys.some((key) => typeof config[key] !== 'string')) {
   console.error(`${name} contains invalid app configuration.`);
   process.exit(1);
 }

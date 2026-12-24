@@ -132,7 +132,13 @@ production variables (`SAIMANTRAJAPAM_IOS_APP_CONFIG` /
 during production EAS builds. Use `scripts/deploy-ios.sh` and
 `scripts/deploy-android.sh` to submit. Do not bypass the scripts for production
 builds, and do not run concurrent builds for the same platform with different
-settings. See `README.md` for routes, credentials, and store rollout steps.
+settings. For a local iOS production build without EAS build quota, run
+`bash scripts/build-ios-local.sh`. It loads `env/.prod.vars` + `.prod.vars.ios`
+and runs `eas build --platform ios --profile production --local`; `src/eas-app-env.cjs`
+reads public vars from the local env when `EAS_BUILD_RUNNER=local-build-plugin`.
+For a local Android production build, run `bash scripts/build-android-local.sh`;
+it uses `env/.prod.vars` + `.prod.vars.android` and needs Android SDK, JDK, and Gradle.
+See `README.md` for routes, credentials, and store rollout steps.
 
 ## Documentation
 
