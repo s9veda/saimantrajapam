@@ -68,6 +68,7 @@ otherwise entries are exact origins or support wildcard ports and one-level
 wildcard subdomains.
 
 ## Web on Cloudflare
+- Web install: `src/web/app/+html.tsx` links `src/public/manifest.json` and `apple-touch-icon.png` (Home Screen icon); `icon-192.png` and `icon-512.png` are listed in the manifest.
 `expo export -p web` from `src/` produces `src/dist/client` (static assets) and
 `src/dist/server` (SSR render and routes manifest). `src/cloudflare/server.mjs`
 wires `createRequestHandler({build:'./server'})`; `src/web/wrangler.jsonc`
