@@ -1,3 +1,4 @@
+import { ThemeRoot, useAppearance, fg, themed } from '@saicommons/drawer';
 import React from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { Slot } from 'expo-router';
@@ -9,13 +10,14 @@ import { LocaleProvider } from '@/i18n';
 import { colors } from '@/lib/theme';
 
 export default function RootLayout() {
+  useAppearance();
   const [fontsLoaded, fontError] = useFonts({ Inter_400Regular, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold });
 
   // On web the page renders immediately with fallback fonts; native waits for fonts to avoid a flash.
   if (Platform.OS !== 'web' && !fontsLoaded && !fontError) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color={colors.saffron} />
+        <ActivityIndicator size="large" color={fg(colors.saffron)} />
       </View>
     );
   }
@@ -25,7 +27,9 @@ export default function RootLayout() {
       <LocaleProvider>
         <AuthProvider>
           <AppProvider>
-            <Slot />
+            <ThemeRoot>
+              <Slot />
+            </ThemeRoot>
           </AppProvider>
         </AuthProvider>
       </LocaleProvider>
@@ -33,6 +37,6 @@ export default function RootLayout() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   loading: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.paper },
-});
+}));

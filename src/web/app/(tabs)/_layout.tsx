@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/i18n';
 import { AppHeader } from '@/components/AppHeader';
 import { colors } from '@/lib/theme';
+import { bg, fg, line } from '@saicommons/drawer';
 
 export default function TabLayout() {
   const { t } = useTranslation();
@@ -12,13 +13,13 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         header: () => <AppHeader />,
-        sceneStyle: { backgroundColor: colors.paper },
-        tabBarActiveTintColor: colors.forest,
-        tabBarInactiveTintColor: colors.muted,
+        sceneStyle: { backgroundColor: bg(colors.paper) },
+        tabBarActiveTintColor: fg(colors.forest),
+        tabBarInactiveTintColor: fg(colors.muted),
         tabBarStyle: {
-          backgroundColor: colors.surface,
+          backgroundColor: bg(colors.surface),
           borderTopWidth: 1,
-          borderTopColor: colors.line,
+          borderTopColor: line(colors.line),
           paddingBottom: 8,
           height: 60,
         },

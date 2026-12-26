@@ -9,6 +9,7 @@ import { api } from '@/services/api';
 import { screenStyles } from '@/lib/screenStyles';
 import { colors } from '@/lib/theme';
 import type { AdminLocations } from '@/types';
+import { themed } from '@saicommons/drawer';
 
 /** Administrators only: where people are chanting from. The API enforces the same rule. */
 export default function LocationsScreen() {
@@ -113,7 +114,7 @@ function LocationsContent() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   content: { padding: 16, gap: 16, width: '100%', maxWidth: 720, alignSelf: 'center' },
   totals: { flexDirection: 'row', justifyContent: 'space-around' },
   total: { alignItems: 'center' },
@@ -127,4 +128,4 @@ const styles = StyleSheet.create({
   counts: { alignItems: 'flex-end' },
   chants: { fontSize: 14, color: colors.saffron, fontFamily: 'Inter_700Bold' },
   note: { fontSize: 12, color: colors.muted, textAlign: 'center', fontFamily: 'Inter_400Regular' },
-});
+}));

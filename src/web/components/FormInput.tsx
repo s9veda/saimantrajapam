@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, TextInput, Text, StyleSheet } from 'react-native';
 import { colors } from '@/lib/theme';
+import { themed } from '@saicommons/drawer';
 
 interface FormInputProps {
   label: string;
@@ -37,7 +38,7 @@ export function FormInput({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   container: {
     marginBottom: 16,
     width: '100%',
@@ -67,4 +68,4 @@ const styles = StyleSheet.create({
     shadowRadius: 0,
     elevation: 0,
   },
-});
+}));

@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { DailyCount } from '@/types';
 import { colors } from '@/lib/theme';
 import { useTranslation } from '@/i18n';
+import { themed } from '@saicommons/drawer';
 
 interface HistogramProps {
   data: DailyCount[];
@@ -43,7 +44,7 @@ export function Histogram({ data, style }: HistogramProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   container: {
     flexDirection: 'column',
     gap: 10,
@@ -90,4 +91,4 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: 'Inter_400Regular',
   },
-});
+}));

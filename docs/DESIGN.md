@@ -10,7 +10,8 @@ UI rules for the app. Feature scope is in `REQUIREMENTS.md`; code layout is in `
 
 ## Color and type
 
-- Light appearance only. Tokens are in `src/web/lib/theme.ts`: forest `#21483B` (header, titles, active tab), saffron `#F97316` (actions and totals), ink `#18251F` (text), muted `#738078`, line `#E6E1D7`, sage `#DCE7DB` (chart tracks), error `#A64237`, white surfaces.
+- Light, dark and system appearance, chosen with the header toggle left of the profile button and saved per app. Tokens in `src/web/lib/theme.ts` are the light values: forest `#21483B` (header, titles, active tab), saffron `#F97316` (actions and totals), ink `#18251F` (text), muted `#738078`, line `#E6E1D7`, sage `#DCE7DB` (chart tracks), error `#A64237`, white surfaces.
+- Dark values are derived by the drawer: write styles with `themed()` and wrap inline and gradient colors in `fg()`, `bg()` or `line()`.
 - Inter in four weights (400, 600, 700, 800), loaded in `app/_layout.tsx`.
 
 ## Layout

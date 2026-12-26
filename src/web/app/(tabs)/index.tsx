@@ -12,6 +12,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/i18n';
 import { todayIso } from '@/lib/date';
 import { colors } from '@/lib/theme';
+import { fg, themed, bg } from '@saicommons/drawer';
 
 export default function DashboardScreen() {
   const { t } = useTranslation();
@@ -58,7 +59,7 @@ export default function DashboardScreen() {
         refreshControl={<RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.saffron]} />}
         contentContainerStyle={styles.content}
       >
-        <LinearGradient colors={[colors.paper, colors.paper]} style={styles.gradient}>
+        <LinearGradient colors={[bg(colors.paper), bg(colors.paper)]} style={styles.gradient}>
           <Card style={styles.photoCard} padding={0}>
             <Image source={require('../../assets/bg.jpg')} style={styles.photo} resizeMode="cover" />
           </Card>
@@ -70,7 +71,7 @@ export default function DashboardScreen() {
 
           {user ? (
             <View style={styles.userRow}>
-              <Ionicons name="person-circle-outline" size={22} color={colors.saffron} />
+              <Ionicons name="person-circle-outline" size={22} color={fg(colors.saffron)} />
               <Text style={styles.userText}>{t('submit.submittingAs')} {user.name}</Text>
             </View>
           ) : (
@@ -78,7 +79,7 @@ export default function DashboardScreen() {
           )}
 
           <Button variant="primary" size="lg" onPress={openSubmit} style={styles.submitButton}>
-            <Ionicons name="add-circle-outline" size={20} color={colors.white} />
+            <Ionicons name="add-circle-outline" size={20} color={fg(colors.white)} />
             {t('dashboard.submitJapam')}
           </Button>
 
@@ -116,7 +117,7 @@ export default function DashboardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.paper },
   content: { flexGrow: 1 },
   gradient: { flex: 1, padding: 16, gap: 16, width: '100%', maxWidth: 720, alignSelf: 'center' },
@@ -132,4 +133,4 @@ const styles = StyleSheet.create({
   submitButton: { alignSelf: 'stretch' },
   errorBanner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 12, borderRadius: 10, backgroundColor: colors.errorBg },
   errorText: { color: colors.error, fontSize: 14, flexShrink: 1 },
-});
+}));

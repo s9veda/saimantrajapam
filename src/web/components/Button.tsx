@@ -3,6 +3,7 @@ import { Pressable, Text, View, StyleSheet, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors } from '@/lib/theme';
 import { useTranslation } from '@/i18n';
+import { themed } from '@saicommons/drawer';
 
 interface ButtonProps extends React.ComponentPropsWithoutRef<typeof Pressable> {
   variant?: 'primary' | 'outline';
@@ -126,7 +127,7 @@ export function Button({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   button: {
     borderRadius: 10,
     alignItems: 'center',
@@ -155,4 +156,4 @@ const styles = StyleSheet.create({
   buttonText: {
     fontFamily: 'Inter_700Bold',
   },
-});
+}));

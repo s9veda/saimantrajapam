@@ -5,6 +5,7 @@ import { LAND_PATH, MAP_HEIGHT, MAP_WIDTH, project } from '@/lib/worldMap';
 import { colors } from '@/lib/theme';
 import { useTranslation } from '@/i18n';
 import type { LocationStats } from '@/types';
+import { themed } from '@saicommons/drawer';
 
 interface LocationMapProps {
   locations: LocationStats[];
@@ -90,11 +91,11 @@ export function LocationMap({ locations, selected, onSelect, zoom, onZoom }: Loc
 }
 
 const TARGET = 22;
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   map: { width: '100%', aspectRatio: MAP_WIDTH / MAP_HEIGHT, overflow: 'hidden', borderRadius: 10 },
   target: { position: 'absolute', width: TARGET, height: TARGET, marginLeft: -TARGET / 2, marginTop: -TARGET / 2 },
   zoomRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 8 },
   zoomButton: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
   zoomDisabled: { opacity: 0.35 },
   zoomText: { fontSize: 20, color: colors.forest },
-});
+}));

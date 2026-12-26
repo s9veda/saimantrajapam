@@ -9,6 +9,7 @@ import { DailyCount } from '@/types';
 import { useTranslation } from '@/i18n';
 import { screenStyles } from '@/lib/screenStyles';
 import { colors } from '@/lib/theme';
+import { themed, bg } from '@saicommons/drawer';
 
 export default function BreakdownScreen() {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ export default function BreakdownScreen() {
         }
         contentContainerStyle={screenStyles.content}
       >
-        <LinearGradient colors={[colors.paper, colors.paper]} style={screenStyles.gradientBg}>
+        <LinearGradient colors={[bg(colors.paper), bg(colors.paper)]} style={screenStyles.gradientBg}>
           <View style={screenStyles.header}>
             <Text style={screenStyles.title}>{t('breakdown.title')}</Text>
           </View>
@@ -85,7 +86,7 @@ export default function BreakdownScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   filter: {
     flexDirection: 'row',
     alignSelf: 'center',
@@ -147,4 +148,4 @@ const styles = StyleSheet.create({
     color: colors.ink,
     fontFamily: 'Inter_700Bold',
   },
-});
+}));

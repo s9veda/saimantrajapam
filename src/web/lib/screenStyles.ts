@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '@/lib/theme';
+import { themed } from '@saicommons/drawer';
 
-export const screenStyles = StyleSheet.create({
+export const screenStyles = themed(StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.paper,
@@ -41,4 +42,4 @@ export const screenStyles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: 'Inter_400Regular',
   },
-});
+}));

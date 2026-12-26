@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Button } from './Button';
 import { colors } from '@/lib/theme';
 import { useTranslation } from '@/i18n';
+import { fg, themed, bg } from '@saicommons/drawer';
 
 interface ModalProps {
   visible: boolean;
@@ -47,7 +48,7 @@ export function Modal({
           keyboardVerticalOffset={0}
         >
           <LinearGradient
-            colors={[colors.surface, colors.paper]}
+            colors={[bg(colors.surface), bg(colors.paper)]}
             style={styles.modalContent}
           >
             <Pressable style={styles.closeButton} onPress={onClose} accessibilityLabel={t('datePicker.close')}>
@@ -59,7 +60,7 @@ export function Modal({
             {children}
 
             {message ? (
-              <Text style={[styles.message, { color: messageType === 'error' ? colors.error : colors.muted }]}>
+              <Text style={[styles.message, { color: fg(messageType === 'error' ? colors.error : colors.muted) }]}>
                 {message}
               </Text>
             ) : null}
@@ -82,7 +83,7 @@ export function Modal({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: 'center',
@@ -137,4 +138,4 @@ const styles = StyleSheet.create({
     marginTop: 16,
     width: '100%',
   },
-});
+}));

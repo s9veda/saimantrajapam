@@ -41,6 +41,7 @@ function renderDialogIdentity(user, locale) {
     '@/i18n': { useTranslation: () => ({ t: (key) => t(locale, key) }) },
     '@/lib/date': { todayIso: () => '2026-01-01' },
     '@/lib/theme': { colors: {} },
+    '@saicommons/drawer': { themed: (styles) => styles, fg: (color) => color, bg: (color) => color, line: (color) => color },
     '../../assets/bg.jpg': 1,
   };
   const exports = {};

@@ -17,6 +17,7 @@ const modules = {
   },
   'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
   './Button': { Button: 'Button' },
+  '@saicommons/drawer': { themed: (styles) => styles, fg: (color) => color, bg: (color) => color },
   '@/lib/theme': { colors: {} },
   '@/i18n': { useTranslation: () => ({ t: (key) => key }) },
 };
