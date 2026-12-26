@@ -9,8 +9,8 @@ test('chant interface labels exist in every language with matching placeholders'
     'breakdown.dailyAverage', 'breakdown.anonymous', 'breakdown.all', 'submit.title', 'submit.hintAnonymous', 'submit.dateLabel',
     'submit.countLabel', 'submit.countPlaceholder', 'submit.button', 'submit.dateFuture',
     'submit.required', 'submit.submittingAs', 'submit.loggingInAs', 'submit.anonymousUser',
-    'map.title', 'map.locationSummary', 'map.noLocations', 'map.chants', 'map.locations',
-    'profile.open', 'profile.signedOutBody', 'errors.loadFailed', 'errors.retry',
+    'map.noLocations', 'map.chants', 'map.locations',
+    'profile.open', 'profile.signedOutBody', 'errors.loadFailed', 'errors.retry', 'status.loading', 'status.noSubmissions', 'adminMap.title', 'adminMap.hint', 'adminMap.users', 'adminMap.note', 'adminMap.zoomIn', 'adminMap.zoomOut',
     'datePicker.selectDate', 'datePicker.done', 'datePicker.year', 'datePicker.month',
     'datePicker.day', 'datePicker.close', 'datePicker.closeModal',
   ];

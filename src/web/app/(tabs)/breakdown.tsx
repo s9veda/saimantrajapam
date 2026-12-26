@@ -14,7 +14,7 @@ export default function BreakdownScreen() {
   const { t } = useTranslation();
   const { aggregateData, myDaily, loading, error, refreshData } = useApp();
   const { user } = useAuth();
-  const [scope, setScope] = useState<'my' | 'all'>('my');
+  const [scope, setScope] = useState<'my' | 'all'>('all');
   const showMine = scope === 'my';
   const daily = showMine ? myDaily : aggregateData?.daily ?? [];
 
@@ -78,7 +78,7 @@ export default function BreakdownScreen() {
 
       {error && !loading && (
         <View style={screenStyles.errorBanner}>
-          <Text style={screenStyles.errorText}>{error}</Text>
+          <Text style={screenStyles.errorText}>{t('errors.loadFailed')}</Text>
         </View>
       )}
     </View>

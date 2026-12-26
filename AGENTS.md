@@ -1,7 +1,8 @@
 This is an Expo/React Native app for iOS, Android, and web, plus a Cloudflare
 Worker API using Turso. Prioritize mobile-first patterns, performance, and
 cross-platform compatibility. Read `README.md`, `docs/REQUIREMENTS.md`, and
-`docs/ARCHITECTURE.md` before changing behavior or deployment.
+`docs/ARCHITECTURE.md` before changing behavior or deployment, and `docs/DESIGN.md`
+before changing the UI.
 
 ## Project structure
 
@@ -64,16 +65,18 @@ passes only `EXPO_PUBLIC_` keys to the app process. `EXPO_PUBLIC_API_BASE_URL`,
 `EXPO_PUBLIC_ENABLE_REVIEW_LOGIN`, and optional
 `EXPO_PUBLIC_ANDROID_SSO_SHA256` are public and must never hold secrets.
 `scripts/deploy-api.sh` reads the shared and `.api` production files and sends
-only `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and `ALLOWED_ORIGINS` as Worker
-secrets. Do not commit any `*.vars` file.
+only `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ALLOWED_ORIGINS`, and
+`ACCOUNT_CLEANUP_SECRET` as Worker secrets. Do not commit any `*.vars` file.
 
 ## API rules
 
-The Mantra Worker has only three routes: `GET /aggregate`, `GET /daily`
-(`?user_id=` or `?anonymous=true`), and `POST /submit`. `/api/*` paths are
-accepted for the legacy `app.s9veda.org/api/*` route. Auth, registration, OTP,
+`GET /admin/locations` is for Sai Commons administrators only (`auth.ts`).
+The Mantra Worker has three public routes: `GET /aggregate`, `GET /daily`
+(`?user_id=` or `?anonymous=true`), and `POST /submit`. `POST /account-cleanup`
+is internal: Sai Commons calls it over a service binding, with
+`ACCOUNT_CLEANUP_SECRET`, to unlink a user's chants before permanently deleting them. Auth, registration, OTP,
 review login, management, and feedback belong to Sai Commons, not this Worker.
-Do not add auth or user-management routes here. `POST /submit` attribution
+Do not add sign-in or user-management routes here. `POST /submit` attribution
 fields (`user_id`, `name`) are optional and untrusted; never use them for access
 control. Never expose raw backend errors to clients. Update `tests/smoke.mjs`
 when API behavior changes, and update `docs/ARCHITECTURE.md` when routes or data
@@ -124,7 +127,7 @@ Commit the tarball and `src/package-lock.json` together. Do not run
 
 Web deploys to Cloudflare Worker `saimantrajapam-web` at
 `saimantrajapam.s9veda.org/*`; API deploys to `saimantrajapam-api` at
-`saimantrajapam-api.s9veda.org` and keeps `app.s9veda.org/api/*`. Use
+`saimantrajapam-api.s9veda.org`. Use
 `scripts/build-ios.sh` and `scripts/build-android.sh` for production EAS
 builds. They upload the merged public settings to the project-scoped EAS
 production variables (`SAIMANTRAJAPAM_IOS_APP_CONFIG` /
@@ -142,7 +145,7 @@ See `README.md` for routes, credentials, and store rollout steps.
 
 ## Documentation
 
-Keep `README.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`,
+Keep `README.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/DESIGN.md`,
 `env/.env.vars.example`, and these instructions accurate when you change
 commands, env keys, routes, scripts, locales, storage keys, or deployment
 targets. Update the relevant test when scripts or config change.

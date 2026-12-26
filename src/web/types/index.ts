@@ -4,18 +4,25 @@ export interface DailyCount {
   count: number;
 }
 
-export interface LocationData {
-  city?: string;
-  country?: string;
-  latitude: number;
-  longitude: number;
-  count: number;
-}
-
 export interface AggregateData {
   total: number;
   daily: DailyCount[];
-  locations: LocationData[];
+}
+
+export interface LocationStats {
+  city: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+  users: number;
+  chants: number;
+}
+
+export interface AdminLocations {
+  users: number;
+  chants: number;
+  unmappedChants: number;
+  locations: LocationStats[];
 }
 
 export type { User as SaiCommonsUser } from '@saicommons/drawer';

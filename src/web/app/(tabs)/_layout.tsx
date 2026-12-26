@@ -47,7 +47,7 @@ export default function TabLayout() {
           ),
         }}
       />
-      <Tabs.Screen name="map" options={{ href: null }} />
+      <Tabs.Screen name="locations" options={{ href: null }} />
     </Tabs>
   );
 }

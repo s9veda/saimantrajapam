@@ -13,8 +13,9 @@ Native projects are generated into `src/ios` and `src/android`
 ## App (`src/web`)
 - `app/` Expo Router (`root` is `web/app` in `src/app.json`): `_layout.tsx`
   (safe area, locale, auth, and app providers), `(tabs)/` dashboard
-  (`index.tsx`), breakdown (`breakdown.tsx`), and map (`map.tsx`). The map tab is
-  hidden; it opens only on web with `?map=1`.
+  (`index.tsx`), and breakdown (`breakdown.tsx`). `locations.tsx` is the
+  administrators' map (`components/LocationMap.tsx` over the outline in
+  `lib/worldMap.ts`, so no map service is used).
 - `context/` `AuthContext` restores and tracks the Sai Commons session, handles
   cross-app SSO sync, and signs out; `AppContext` loads `/aggregate` and
   `/daily` data, refreshes totals, and sends submissions.
@@ -30,27 +31,35 @@ Native projects are generated into `src/ios` and `src/android`
   `useLanguagePreference`, reads device languages from `expo-localization`, and
   stores the preference locally in AsyncStorage under `@saimantrajapam_locale`.
   The shared drawer strings come from `@saicommons/drawer`.
-- `lib/` date helpers, theme colors, and shared screen styles.
+- `lib/` date helpers, theme colors, and shared screen styles. UI rules are in
+  `DESIGN.md`.
 
 ## API (`src/api`)
-The Worker handles `/api`-prefixed paths as well as direct paths, so the legacy
-`app.s9veda.org/api/*` route reaches the same handlers as the custom domain.
 Endpoints:
-- `GET /aggregate` returns the worldwide `total`, daily totals (`daily`), and
-  mapped location totals (`locations` with latitude/longitude) from `chants`.
+- `GET /aggregate` returns the worldwide `total` and daily totals (`daily`) from
+  `chants`.
 - `GET /daily?user_id=` returns daily totals for one Sai Commons user;
   `GET /daily?anonymous=true` returns totals for rows without a `user_id`.
-- `POST /submit` validates a JSON body with required `date` (not in the future)
-  and nonnegative integer `count`, plus optional string `user_id` and `name` for
-  attribution. It records geolocation from the request IP (`CF-Connecting-IP`)
-  using `ip-api.com` (with an in-memory 24-hour cache; private IPs map to
-  Local/Localhost), inserts a row, and returns the inserted record.
+- `GET /admin/locations` returns users, chants, and per-place counts (one per country
+  and city, with average latitude/longitude) to Sai
+  Commons administrators only. `auth.ts` forwards the caller's token and API key
+  to `GET /v1/session` (`SAICOMMONS_API_URL`, default production).
+- `POST /submit` validates a JSON body with required `date` (the sender's local
+  date, at most today in UTC+14) and nonnegative integer `count`, plus optional
+  `user_id` (up to 128 characters) and `name` (up to 200) for attribution. It records the request IP (`CF-Connecting-IP`)
+  and the approximate location Cloudflare attaches to the request (`request.cf`;
+  no outside lookup), storing country codes as English names (`geo.ts`),
+  inserts a row, and returns the inserted record.
+- `POST /account-cleanup` (`account.ts`) is called by Sai Commons over a service
+  binding before it permanently deletes a user. It requires `x-account-cleanup-secret`
+  matching `ACCOUNT_CLEANUP_SECRET` and clears `user_id`, `name`, and `ip` on
+  that user's rows; counts and approximate locations remain in the totals.
 
 The only table is `chants` (`database/schema.sql`: id, user_id, name, date, ip,
 country, city, latitude, longitude, count, created_at). Queries go through
 Turso's HTTP pipeline API (`turso.ts`). Sai Commons handles sign-in, sessions,
-and management directly; the Mantra Worker has no auth or user-management
-routes. Attribution fields are not validated by the public Worker and are not
+and management directly; apart from `/account-cleanup` and the administrator check on
+`/admin/locations`, the Mantra Worker has no auth or user-management routes. Attribution fields are not validated by the public Worker and are not
 an authorization boundary. Raw backend errors are logged and replaced with
 generic error responses.
 
@@ -66,8 +75,7 @@ uploads server files as CommonJS (`.js`), Text (`.json`), and Data (`.map`)
 modules because the adapter loads them with dynamic `import()`, and serves the
 `saimantrajapam-web` Worker on `saimantrajapam.s9veda.org/*` in zone
 `s9veda.org`. The API Worker `saimantrajapam-api` runs separately on the custom
-domain `saimantrajapam-api.s9veda.org` and keeps `app.s9veda.org/api/*` for
-existing clients.
+domain `saimantrajapam-api.s9veda.org`.
 
 ## Shared profile drawer
 The app consumes a pinned tarball, `src/vendor/saicommons-drawer-0.1.3.tgz`,
@@ -79,3 +87,8 @@ described in `README.md` and `AGENTS.md`.
 ## Known limitations
 - SSR always renders English; the saved locale applies after hydration.
 - The API trusts submitted `user_id` and `name` fields for display attribution.
+- `GET /daily?user_id=` is public, so anyone who knows a user ID can read that
+  user's daily totals.
+- Signed-out users' "Anonymous" breakdown is every anonymous submission, not
+  only their own.
+- There is no upper limit on a submitted count and no rate limit.

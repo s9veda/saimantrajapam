@@ -2,6 +2,7 @@ import React, { ReactNode, isValidElement, cloneElement } from 'react';
 import { Pressable, Text, View, StyleSheet, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors } from '@/lib/theme';
+import { useTranslation } from '@/i18n';
 
 interface ButtonProps extends React.ComponentPropsWithoutRef<typeof Pressable> {
   variant?: 'primary' | 'outline';
@@ -42,6 +43,7 @@ export function Button({
   onPress,
   ...props
 }: ButtonProps) {
+  const { t } = useTranslation();
   const isDisabled = disabled || loading;
   const currentSizeStyles = sizeStyles[size];
   const currentGradientColors = gradientColors[variant];
@@ -58,7 +60,7 @@ export function Button({
           styles.buttonText,
           { fontSize: currentSizeStyles.fontSize, fontWeight: '700' as const, color: currentTextColor },
         ]}>
-          Loading...
+          {t('status.loading')}
         </Text>
       ) : (
         React.Children.map(children, (child) => {

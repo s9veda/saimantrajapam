@@ -1,4 +1,6 @@
-import type { AggregateData, DailyCount, ApiResponse, SubmitPayload } from '@/types';
+import { getToken, loadToken } from '@saicommons/drawer';
+import { SAICOMMONS_API_KEY } from '@/services/saicommons';
+import type { AdminLocations, AggregateData, DailyCount, ApiResponse, SubmitPayload } from '@/types';
 
 export const API_BASE_URL = (
   process.env.EXPO_PUBLIC_API_BASE_URL || 'https://saimantrajapam-api.s9veda.org'
@@ -26,7 +28,18 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<ApiR
 
 const post = (body: unknown) => ({ method: 'POST', body: JSON.stringify(body) });
 
+/** Headers that let the API confirm with Sai Commons who is asking. */
+async function authHeaders(): Promise<Record<string, string>> {
+  const token = getToken() ?? (await loadToken());
+  return {
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(SAICOMMONS_API_KEY ? { 'X-API-Key': SAICOMMONS_API_KEY } : {}),
+  };
+}
+
 export const api = {
+  fetchAdminLocations: async () => request<AdminLocations>('/admin/locations', { headers: await authHeaders() }),
+
   fetchAggregates: () => request<AggregateData>('/aggregate'),
 
   fetchUserDaily: (userId: string | null) => request<{ daily: DailyCount[] }>(

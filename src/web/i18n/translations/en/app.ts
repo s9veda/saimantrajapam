@@ -1,7 +1,7 @@
 export default {
   datePicker: { selectDate: 'Select date', done: 'Done', year: 'Year', month: 'Month', day: 'Day', close: 'Close', closeModal: 'Close modal' },
   app: { title: 'Sri Sathya Sai Mantra Japam' },
-  tabs: { dashboard: 'Dashboard', breakdown: 'Breakdown', map: 'Map' },
+  tabs: { dashboard: 'Dashboard', breakdown: 'Breakdown' },
   dashboard: { totalCount: 'Total Count', submitJapam: 'Submit your Chant count' },
   breakdown: {
     title: 'Daily Breakdown',
@@ -26,8 +26,6 @@ export default {
     anonymousUser: 'anonymous',
   },
   map: {
-    title: 'Participation Locations',
-    locationSummary: 'Location Summary',
     noLocations: 'No mapped locations yet',
     chants: 'chants',
     locations: 'locations',
@@ -36,5 +34,7 @@ export default {
     open: 'Open profile',
     signedOutBody: 'The dashboard is available without an account. Sign in to link your japam count to your name.',
   },
+  status: { loading: 'Loading…', noSubmissions: 'No submissions yet' },
+  adminMap: { title: 'Chant locations', hint: 'See users and chant counts on a map', users: 'Users', note: 'Users are signed-in people. Anonymous chants are counted, but not as users.', zoomIn: 'Zoom in', zoomOut: 'Zoom out' },
   errors: { loadFailed: 'Failed to load data', retry: 'Retry' },
 };

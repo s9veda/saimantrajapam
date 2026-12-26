@@ -31,6 +31,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     locale,
     language: { ...settings, error: loadError ? createTranslator(locale)('preferenceLoadError') : undefined },
     t: (key: string) => translate(locale, key),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `settings` is a new object each render; its fields are listed.
   }), [locale, settings.preference, settings.onChange, settings.disabled, loadError]);
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;

@@ -1,5 +1,6 @@
 import type { Env } from './env';
-import { aggregate, submit, userDaily } from './data';
+import { adminLocations, aggregate, submit, userDaily } from './data';
+import { cleanUpAccount } from './account';
 import { corsHeaders, json } from './http';
 
 type Handler = (req: Request, env: Env) => Response | Promise<Response>;
@@ -8,10 +9,12 @@ const routes: Record<string, Partial<Record<string, Handler>>> = {
   '/aggregate': { GET: aggregate },
   '/daily': { GET: userDaily },
   '/submit': { POST: submit },
+  '/admin/locations': { GET: adminLocations },
+  '/account-cleanup': { POST: cleanUpAccount },
 };
 
 async function route(request: Request, env: Env): Promise<Response> {
-  const path = new URL(request.url).pathname.replace(/^\/api(?=\/|$)/, '').replace(/\/+$/, '') || '/';
+  const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
   const entry = routes[path];
   if (!entry) return json(404, { error: 'Not found' });
   const handler = entry[request.method];

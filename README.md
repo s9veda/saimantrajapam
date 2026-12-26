@@ -11,7 +11,7 @@ One Expo app (Expo Router, SDK 58) for **iOS, Android and web**, plus a Cloudfla
 | API | `src/api` | Cloudflare Worker `saimantrajapam-api` (Turso `chants` table) |
 | Shared drawer | `src/vendor/saicommons-drawer-0.1.3.tgz` | Pinned `@saicommons/drawer` snapshot from the sibling `saicommons` repo |
 
-Docs: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md). Agent instructions are in [AGENTS.md](AGENTS.md).
+Docs: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN.md). Agent instructions are in [AGENTS.md](AGENTS.md).
 
 ## Layout
 
@@ -20,9 +20,9 @@ database/          Table and database object definitions (`schema.sql`).
 docs/              Requirements and architecture notes.
 env/               Ignored development and production settings, plus `.env.vars.example`.
 scripts/           Env wrapper, build, launch, deploy, and EAS config helpers.
-src/api/           Cloudflare Worker for `/aggregate`, `/daily`, and `/submit`.
+src/api/           Cloudflare Worker for `/aggregate`, `/daily`, `/submit`, and the internal `/account-cleanup`.
 src/cloudflare/    Cloudflare adapter for the exported Expo web server.
-src/web/           Expo Router screens, components, hooks, i18n, and client API.
+src/web/           Expo Router screens, components, contexts, i18n, and client API.
 src/vendor/        Pinned `@saicommons/drawer` tarball.
 src/ios/, android/ Generated native projects (ignored by Git; never edit by hand).
 src/dist/          Generated web export output (ignored by Git).
@@ -45,9 +45,7 @@ For setup, copy `env/.env.vars.example` to the ignored `env/.dev.vars` and
 `env/.prod.vars` files, then fill in values for each environment. App launch
 commands read the development file; web exports read the production file. API
 launch reads the development file; API deploy sends only the production API
-settings as Worker secrets. If upgrading, move existing root `.dev.vars` and
-`.prod.vars` into `env/`, checking that the destination files do not already
-exist. These files are never committed.
+settings as Worker secrets. These files are never committed.
 
 Use the following keys in both files, with values appropriate to each environment:
 
@@ -61,6 +59,7 @@ EXPO_PUBLIC_ANDROID_SSO_SHA256=
 TURSO_DATABASE_URL=
 TURSO_AUTH_TOKEN=
 ALLOWED_ORIGINS=
+ACCOUNT_CLEANUP_SECRET=
 ```
 
 Set the two Turso values for each database; API deployment refuses empty values.
@@ -90,6 +89,7 @@ the build scripts (see below).
 |------|----------|
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | yes |
 | `ALLOWED_ORIGINS` | no; empty means `*` |
+| `ACCOUNT_CLEANUP_SECRET` | for account deletion; same value as in `saicommons` |
 
 `ALLOWED_ORIGINS` is a comma-separated list of browser origins. Besides exact origins
 it supports wildcard ports such as `http://localhost:*` (any port, including the
@@ -175,7 +175,7 @@ The app and web icons are cropped from `src/web/assets/bg.jpg`; Android uses a p
 
 Run `scripts/launch-api.sh` (or `npm run dev:api`) after configuring `env/.dev.vars`. Run `scripts/launch-web.sh`, `scripts/launch-ios.sh`, or `scripts/launch-android.sh` from the repo root to launch the corresponding development app. Install dependencies first; native launches require the platform SDK and a simulator or device. Arguments are forwarded to the underlying CLI. The scripts can also be invoked by absolute path from another directory.
 
-Run `scripts/build-web.sh` to export the web app, or `scripts/deploy-web.sh` to export and deploy the `saimantrajapam-web` Cloudflare Worker (`saimantrajapam.s9veda.org/*` in zone `s9veda.org`). Use `scripts/deploy-api.sh` (or `npm run deploy:api`) to deploy the `saimantrajapam-api` Cloudflare Worker separately; configure Wrangler authentication and `env/.prod.vars` first. Only the API Worker settings are sent as Worker secrets. The API Worker uses the custom domain `saimantrajapam-api.s9veda.org` and retains its previous `app.s9veda.org/api/*` route for existing clients. Cloudflare must be able to create the custom-domain DNS record; an existing CNAME at that hostname must be resolved first.
+Run `scripts/build-web.sh` to export the web app, or `scripts/deploy-web.sh` to export and deploy the `saimantrajapam-web` Cloudflare Worker (`saimantrajapam.s9veda.org/*` in zone `s9veda.org`). Use `scripts/deploy-api.sh` (or `npm run deploy:api`) to deploy the `saimantrajapam-api` Cloudflare Worker separately; configure Wrangler authentication and `env/.prod.vars` first. Only the API Worker settings are sent as Worker secrets. The API Worker uses the custom domain `saimantrajapam-api.s9veda.org`. Cloudflare must be able to create the custom-domain DNS record; an existing CNAME at that hostname must be resolved first.
 
 Run `scripts/build-ios.sh` or `scripts/build-android.sh` to create a production EAS cloud build. Each script uploads only its merged public settings to the corresponding project-scoped EAS production variable (`SAIMANTRAJAPAM_IOS_APP_CONFIG` or `SAIMANTRAJAPAM_ANDROID_APP_CONFIG`), then starts the build; the vars files and API secrets are not uploaded. Use these scripts for production builds rather than invoking EAS directly, and do not start concurrent builds for the same platform with different settings. Development and preview EAS builds continue to use their configured EAS environment. Run `scripts/deploy-ios.sh` or `scripts/deploy-android.sh` separately to submit a selected build to App Store Connect or Google Play. These require an Expo account, platform signing and store credentials; Google Play also requires an initial manual upload. Submitting does not necessarily release the app publicly: follow the store's review and rollout process. Arguments are forwarded to EAS CLI, except platform, profile, and local-build overrides, which the build scripts reject.
 
@@ -190,7 +190,7 @@ sign-in/up (one required center), language selection, App Store review login
 when enabled, and sign out. Signed-in users can send feedback. Users with Sai
 Commons management permissions also get center, user, and feedback management
 screens. Sai Commons owns authentication, sessions, Review login, and management;
-the Mantra Worker exposes only `GET /aggregate`, `GET /daily`, and `POST /submit`.
+the Mantra Worker exposes only `GET /aggregate`, `GET /daily`, `POST /submit`, and the internal `POST /account-cleanup` that Sai Commons calls before permanently deleting a user.
 
 Configure `EXPO_PUBLIC_SAICOMMONS_API_URL` and `EXPO_PUBLIC_SAICOMMONS_API_KEY` for the
 app. The client key identifies the app and is not a secret. Allow the web origin and

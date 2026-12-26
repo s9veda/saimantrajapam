@@ -305,7 +305,7 @@ if (process.env.MOCK_FAIL_UPLOAD && process.argv[3] === 'env:set') process.exit(
         '--name', `SAIMANTRAJAPAM_${platform.toUpperCase()}_APP_CONFIG`, '--value',
       ]);
       assert.deepEqual(JSON.parse(calls[0].args[9]), {
-        EXPO_PUBLIC_API_URL: 'https://api.example',
+        EXPO_PUBLIC_API_BASE_URL: 'https://api.example',
         EXPO_PUBLIC_API_BASE_URL: 'https://api.example',
         EXPO_PUBLIC_SAICOMMONS_API_URL: 'https://auth.example',
         EXPO_PUBLIC_SAICOMMONS_API_KEY: platform,
@@ -353,7 +353,7 @@ require('node:fs').appendFileSync(process.env.MOCK_LOG, JSON.stringify(process.a
       });
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n').map((line) => JSON.parse(line)), [
-        ['EXPO_PUBLIC_API_URL', 'https://api.example'],
+        ['EXPO_PUBLIC_API_BASE_URL', 'https://api.example'],
         ['EXPO_PUBLIC_SAICOMMONS_API_URL', 'https://auth.example'],
         ['EXPO_PUBLIC_SAICOMMONS_API_KEY', platform],
         ['EXPO_PUBLIC_ENABLE_REVIEW_LOGIN', 'false'],

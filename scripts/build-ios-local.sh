@@ -17,5 +17,5 @@ done
 
 cd "$ROOT/src"
 exec node "$ROOT/scripts/app-env.mjs" .prod.vars --platform ios \
-  --require EXPO_PUBLIC_API_URL,EXPO_PUBLIC_SAICOMMONS_API_URL,EXPO_PUBLIC_SAICOMMONS_API_KEY \
+  --require EXPO_PUBLIC_API_BASE_URL,EXPO_PUBLIC_SAICOMMONS_API_URL,EXPO_PUBLIC_SAICOMMONS_API_KEY \
   npx eas-cli@latest build --platform ios --profile production --local "$@"

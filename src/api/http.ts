@@ -40,7 +40,7 @@ function matchesWildcardOrigin(pattern: string, origin: string): boolean {
 export function corsHeaders(request: Request, env: Env): Record<string, string> {
   const headers: Record<string, string> = {
     'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Key',
     'Access-Control-Max-Age': '86400',
   };
   const allowed = (env.ALLOWED_ORIGINS || '*')
@@ -77,4 +77,12 @@ export async function readJson(request: Request): Promise<Record<string, unknown
   } catch {
     return null;
   }
+}
+
+/** Compares two secrets without leaking their contents through timing. */
+export async function equalSecret(provided: string | null, expected: string): Promise<boolean> {
+  if (!provided) return false;
+  const digest = async (value: string) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+  const [a, b] = await Promise.all([digest(provided), digest(expected)]);
+  return a.reduce((diff, byte, index) => diff | (byte ^ b[index]), 0) === 0;
 }

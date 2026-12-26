@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 const source = readFileSync(new URL('../src/web/lib/date.ts', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
-const { adjustDate, clampDate } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`);
+const { adjustDate, clampDate, todayIso } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`);
 
 test('date adjustments update the selected date and clamp invalid month days', () => {
   const min = '2000-01-01';
@@ -23,4 +23,9 @@ test('date adjustments and initial selections respect bounds', () => {
   assert.equal(clampDate('2024-06-01', min, max), max);
   assert.equal(adjustDate('2024-02-10', 'day', -1, min, max), min);
   assert.equal(adjustDate('2024-05-20', 'month', 1, min, max), max);
+});
+
+test('today follows the local calendar, not UTC', () => {
+  assert.equal(todayIso(new Date(2026, 0, 1, 0, 30)), '2026-01-01');
+  assert.equal(todayIso(new Date(2026, 11, 31, 23, 30)), '2026-12-31');
 });

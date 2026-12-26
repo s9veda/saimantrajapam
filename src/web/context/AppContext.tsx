@@ -56,6 +56,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- shows the spinner while the new user's data loads.
     void loadChantData(() => active);
     return () => {
       active = false;

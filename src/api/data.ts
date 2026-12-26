@@ -1,5 +1,6 @@
 import type { Env } from './env';
-import { clientIp, lookupLocation } from './geo';
+import { refuseNonAdmin } from './auth';
+import { clientIp, requestLocation } from './geo';
 import { json, readJson } from './http';
 import { query } from './turso';
 
@@ -11,33 +12,64 @@ const nowIso = () => new Date().toISOString();
 export async function aggregate(_req: Request, env: Env): Promise<Response> {
   if (!hasDb(env)) return missingConfig();
   try {
-    const [totalResult, dailyResult, locationResult] = await Promise.all([
+    const [totalResult, dailyResult] = await Promise.all([
       query(env, 'SELECT COALESCE(SUM(count), 0) AS total FROM chants'),
       query(env, 'SELECT date, SUM(count) AS count FROM chants GROUP BY date ORDER BY date DESC'),
-      query(
-        env,
-        `SELECT COALESCE(country, 'Unknown') AS country, COALESCE(city, 'Unknown') AS city,
-                latitude, longitude, SUM(count) AS count
-         FROM chants
-         WHERE latitude IS NOT NULL AND longitude IS NOT NULL
-         GROUP BY country, city, latitude, longitude
-         ORDER BY count DESC`,
-      ),
     ]);
     return json(200, {
       ok: true,
       total: Number(totalResult.rows[0]?.total ?? 0),
       daily: dailyResult.rows.map((r) => ({ date: String(r.date), count: Number(r.count) })),
-      locations: locationResult.rows.map((r) => ({
+    });
+  } catch (err) {
+    console.error('aggregate error', err instanceof Error ? err.message : err);
+    return serverError();
+  }
+}
+
+/** Signed-in users and chant counts for each place, for administrators. */
+export async function adminLocations(req: Request, env: Env): Promise<Response> {
+  if (!hasDb(env)) return missingConfig();
+  const refused = await refuseNonAdmin(req, env);
+  if (refused) return refused;
+  try {
+    const [places, totals] = await Promise.all([
+      query(
+        env,
+        `SELECT COALESCE(country, 'Unknown') AS country, COALESCE(city, 'Unknown') AS city,
+                AVG(latitude) AS latitude, AVG(longitude) AS longitude,
+                COUNT(DISTINCT user_id) AS users, SUM(count) AS chants
+         FROM chants
+         WHERE latitude IS NOT NULL AND longitude IS NOT NULL
+         GROUP BY 1, 2
+         ORDER BY chants DESC`,
+      ),
+      // A person who chants from two places is one user here.
+      query(
+        env,
+        `SELECT COUNT(DISTINCT user_id) AS users, COALESCE(SUM(count), 0) AS chants,
+                COALESCE(SUM(CASE WHEN latitude IS NULL OR longitude IS NULL THEN count ELSE 0 END), 0) AS unmapped
+         FROM chants`,
+      ),
+    ]);
+    const response = json(200, {
+      ok: true,
+      users: Number(totals.rows[0]?.users ?? 0),
+      chants: Number(totals.rows[0]?.chants ?? 0),
+      unmappedChants: Number(totals.rows[0]?.unmapped ?? 0),
+      locations: places.rows.map((r) => ({
         country: String(r.country),
         city: String(r.city),
         latitude: Number(r.latitude),
         longitude: Number(r.longitude),
-        count: Number(r.count),
+        users: Number(r.users),
+        chants: Number(r.chants),
       })),
     });
+    response.headers.set('Cache-Control', 'no-store');
+    return response;
   } catch (err) {
-    console.error('aggregate error', err instanceof Error ? err.message : err);
+    console.error('admin locations error', err instanceof Error ? err.message : err);
     return serverError();
   }
 }
@@ -80,24 +112,22 @@ export async function submit(req: Request, env: Env): Promise<Response> {
   if (typeof date !== 'string' || !isValidDate(date)) {
     return json(400, { error: 'Invalid date' });
   }
-  if (date > new Date().toISOString().slice(0, 10)) {
+  // The app sends the person's local date; the furthest-ahead time zone is UTC+14.
+  if (date > new Date(Date.now() + 14 * 60 * 60 * 1000).toISOString().slice(0, 10)) {
     return json(400, { error: 'Date cannot be in the future' });
   }
-  if (name !== undefined && name !== null && typeof name !== 'string') {
+  if (name !== undefined && name !== null && (typeof name !== 'string' || name.length > 200)) {
     return json(400, { error: 'Invalid name' });
   }
-  if (userId !== undefined && userId !== null && typeof userId !== 'string') {
+  if (userId !== undefined && userId !== null && (typeof userId !== 'string' || userId.length > 128)) {
     return json(400, { error: 'Invalid user_id' });
   }
-  const parsedCount = typeof count === 'number'
-    ? count
-    : typeof count === 'string' && /^\d+$/.test(count.trim()) ? Number(count) : NaN;
-  if (!Number.isSafeInteger(parsedCount) || parsedCount < 0) {
+  if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) {
     return json(400, { error: 'Invalid count value' });
   }
 
   const ip = clientIp(req);
-  const geolocation = await lookupLocation(ip);
+  const geolocation = requestLocation(req);
   const resolvedUserId = typeof userId === 'string' && userId.trim() ? userId.trim() : null;
   const resolvedName = typeof name === 'string' && name.trim() ? name.trim() : null;
 
@@ -113,7 +143,7 @@ export async function submit(req: Request, env: Env): Promise<Response> {
         resolvedUserId,
         resolvedName,
         date,
-        parsedCount,
+        count,
         ip,
         geolocation.country ?? null,
         geolocation.city ?? null,
@@ -129,7 +159,7 @@ export async function submit(req: Request, env: Env): Promise<Response> {
         user_id: resolvedUserId,
         name: resolvedName,
         date,
-        count: parsedCount,
+        count,
         ip,
         country: geolocation.country ?? null,
         city: geolocation.city ?? null,

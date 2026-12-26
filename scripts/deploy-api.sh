@@ -45,7 +45,7 @@ secrets="$(node -e '
     }
   }
   const api = Object.fromEntries(
-    ["TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN", "ALLOWED_ORIGINS"]
+    ["TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN", "ALLOWED_ORIGINS", "ACCOUNT_CLEANUP_SECRET"]
       .filter((name) => values[name] !== undefined)
       .map((name) => [name, values[name]])
   );

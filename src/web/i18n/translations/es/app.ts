@@ -1,7 +1,7 @@
 export default {
   datePicker: { selectDate: 'Seleccionar fecha', done: 'Listo', year: 'Año', month: 'Mes', day: 'Día', close: 'Cerrar', closeModal: 'Cerrar ventana' },
   app: { title: 'Sri Sathya Sai Mantra Japam' },
-  tabs: { dashboard: 'Panel', breakdown: 'Desglose', map: 'Mapa' },
+  tabs: { dashboard: 'Panel', breakdown: 'Desglose' },
   dashboard: { totalCount: 'Total General', submitJapam: 'Enviar tu cuenta de cantos' },
   breakdown: {
     title: 'Desglose Diario',
@@ -26,8 +26,6 @@ export default {
     anonymousUser: 'anónimo',
   },
   map: {
-    title: 'Ubicaciones de Participación',
-    locationSummary: 'Resumen de Ubicaciones',
     noLocations: 'Aún no hay ubicaciones mapeadas',
     chants: 'cantos',
     locations: 'ubicaciones',
@@ -36,5 +34,7 @@ export default {
     open: 'Abrir perfil',
     signedOutBody: 'El panel está disponible sin cuenta. Inicie sesión para vincular su conteo de japam a su nombre.',
   },
+  status: { loading: 'Cargando…', noSubmissions: 'Aún no hay envíos' },
+  adminMap: { title: 'Lugares de recitación', hint: 'Ver usuarios y recitaciones en un mapa', users: 'Usuarios', note: 'Los usuarios son personas con sesión iniciada. Las recitaciones anónimas se cuentan, pero no como usuarios.', zoomIn: 'Acercar', zoomOut: 'Alejar' },
   errors: { loadFailed: 'Error al cargar datos', retry: 'Reintentar' },
 };

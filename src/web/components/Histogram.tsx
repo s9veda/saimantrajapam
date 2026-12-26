@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { DailyCount } from '@/types';
 import { colors } from '@/lib/theme';
+import { useTranslation } from '@/i18n';
 
 interface HistogramProps {
   data: DailyCount[];
@@ -9,10 +10,11 @@ interface HistogramProps {
 }
 
 export function Histogram({ data, style }: HistogramProps) {
+  const { t } = useTranslation();
   if (!data || data.length === 0) {
     return (
       <View style={[styles.emptyContainer, style]}>
-        <Text style={styles.emptyText}>No submissions yet</Text>
+        <Text style={styles.emptyText}>{t('status.noSubmissions')}</Text>
       </View>
     );
   }

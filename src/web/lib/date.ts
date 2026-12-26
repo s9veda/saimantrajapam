@@ -1,5 +1,7 @@
-export function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+/** Today's date where the person is, which can differ from the UTC date by a day. */
+export function todayIso(now: Date = new Date()): string {
+  const two = (value: number) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 }
 
 export function daysInMonth(year: number, month: number): number {

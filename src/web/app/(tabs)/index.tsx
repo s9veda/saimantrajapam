@@ -30,8 +30,9 @@ export default function DashboardScreen() {
   };
 
   const handleSubmit = async () => {
-    const parsed = Number(count);
-    if (!date || !count || !Number.isInteger(parsed) || parsed < 0) {
+    const digits = count.trim();
+    const parsed = Number(digits);
+    if (!date || !/^\d+$/.test(digits) || !Number.isSafeInteger(parsed)) {
       setSubmitError(t('submit.required'));
       return;
     }

@@ -1,7 +1,7 @@
 export default {
   datePicker: { selectDate: 'तारीख चुनें', done: 'पूर्ण', year: 'वर्ष', month: 'महीना', day: 'दिन', close: 'बंद करें', closeModal: 'विंडो बंद करें' },
   app: { title: 'श्री सत्य साई मंत्र जपम्' },
-  tabs: { dashboard: 'डैशबोर्ड', breakdown: 'विवरण', map: 'मानचित्र' },
+  tabs: { dashboard: 'डैशबोर्ड', breakdown: 'विवरण' },
   dashboard: { totalCount: 'कुल संख्या', submitJapam: 'अपनी जप संख्या जमा करें' },
   breakdown: {
     title: 'दैनिक विवरण',
@@ -26,8 +26,6 @@ export default {
     anonymousUser: 'गुमनाम',
   },
   map: {
-    title: 'भागीदारी स्थान',
-    locationSummary: 'स्थान सारांश',
     noLocations: 'अभी तक कोई स्थान मैप नहीं किया गया',
     chants: 'जप',
     locations: 'स्थान',
@@ -36,5 +34,7 @@ export default {
     open: 'प्रोफ़ाइल खोलें',
     signedOutBody: 'डैशबोर्ड बिना खाते के उपलब्ध है। अपने जप की गिनती को अपने नाम से जोड़ने के लिए साइन इन करें।',
   },
+  status: { loading: 'लोड हो रहा है…', noSubmissions: 'अभी तक कोई प्रविष्टि नहीं' },
+  adminMap: { title: 'जप के स्थान', hint: 'मानचित्र पर उपयोगकर्ता और जप संख्या देखें', users: 'उपयोगकर्ता', note: 'उपयोगकर्ता वे हैं जिन्होंने साइन इन किया है। गुमनाम जप गिने जाते हैं, पर उपयोगकर्ता के रूप में नहीं।', zoomIn: 'ज़ूम इन', zoomOut: 'ज़ूम आउट' },
   errors: { loadFailed: 'डेटा लोड करने में विफल', retry: 'पुनः प्रयास करें' },
 };

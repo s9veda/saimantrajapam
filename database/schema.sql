@@ -1,4 +1,4 @@
-CREATE TABLE chants (
+CREATE TABLE IF NOT EXISTS chants (
     id TEXT PRIMARY KEY,
     user_id TEXT,
     name TEXT,

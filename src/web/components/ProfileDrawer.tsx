@@ -1,5 +1,8 @@
-import React from 'react';
-import { ProfileDrawer as SharedProfileDrawer } from '@saicommons/drawer';
+import React, { useMemo } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { ArrowRight, MapPin } from 'lucide-react-native';
+import { ProfileDrawer as SharedProfileDrawer, type DrawerSection } from '@saicommons/drawer';
 import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/i18n';
 import '@/services/saicommons';
@@ -7,6 +10,30 @@ import '@/services/saicommons';
 export function ProfileDrawer({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { user, logout, completeSharedSignIn } = useAuth();
   const { t, language } = useTranslation();
+  const isAdmin = user?.role === 'admin';
+
+  const adminSections = useMemo<DrawerSection[]>(() => (isAdmin ? [{
+    id: 'admin-locations',
+    order: 11,
+    enabled: true,
+    render: (ctx) => (
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          ctx.onClose();
+          router.push('/locations');
+        }}
+        style={ctx.styles.managementButton}
+      >
+        <MapPin color="#2F4F3E" size={17} />
+        <View style={{ flex: 1 }}>
+          <Text style={ctx.styles.sectionTitle}>{t('adminMap.title')}</Text>
+          <Text style={{ color: ctx.colors.muted, fontSize: 10, marginTop: 4 }}>{t('adminMap.hint')}</Text>
+        </View>
+        <ArrowRight color={ctx.colors.muted} size={16} />
+      </Pressable>
+    ),
+  }] : []), [isAdmin, t]);
 
   return (
     <SharedProfileDrawer
@@ -29,6 +56,7 @@ export function ProfileDrawer({ visible, onClose }: { visible: boolean; onClose:
       enableManagement
       language={language}
       signedOutDescription={t('profile.signedOutBody')}
+      sections={adminSections}
     />
   );
 }
