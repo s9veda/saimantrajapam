@@ -16,8 +16,8 @@
     "dev:api": "scripts/launch-api.sh",
     "deploy:api": "scripts/deploy-api.sh",
     "export:web": "npm --prefix src run export:web --",
-    "preview:web": "npm run export:web && wrangler dev --config src/web/wrangler.jsonc",
-    "deploy:web": "npm run export:web && wrangler deploy --config src/web/wrangler.jsonc"
+    "preview:web": "npm run export:web && cd src/web && npx cf dev",
+    "deploy:web": "npm run export:web && cd src/web && npx cf deploy"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261223.1",

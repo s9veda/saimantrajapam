@@ -2,7 +2,7 @@
 
 ```
 Browser / iOS / Android ──► Expo app (src/, screens in src/web)
-   web: Cloudflare Worker "saimantrajapam-web" (src/web/wrangler.jsonc, SSR via expo-server)
+   web: Cloudflare Worker "saimantrajapam-web" (src/web/cloudflare.config.ts, SSR via expo-server)
    ├─► Sai Commons API ─► Sai Commons Turso, Brevo (auth, registration, OTP, management, feedback)
    └─► Mantra API Worker ─► Mantra Turso (`chants` table)
 ```
@@ -71,7 +71,7 @@ wildcard subdomains.
 - Web install: `src/web/app/+html.tsx` links `src/public/manifest.json` and `apple-touch-icon.png` (Home Screen icon); `icon-192.png` and `icon-512.png` are listed in the manifest.
 `expo export -p web` from `src/` produces `src/dist/client` (static assets) and
 `src/dist/server` (SSR render and routes manifest). `src/cloudflare/server.mjs`
-wires `createRequestHandler({build:'./server'})`; `src/web/wrangler.jsonc`
+wires `createRequestHandler({build:'./server'})`; `src/web/cloudflare.config.ts`
 uploads server files as CommonJS (`.js`), Text (`.json`), and Data (`.map`)
 modules because the adapter loads them with dynamic `import()`, and serves the
 `saimantrajapam-web` Worker on `saimantrajapam.s9veda.org/*` in zone

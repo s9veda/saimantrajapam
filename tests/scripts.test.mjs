@@ -58,6 +58,7 @@ test('API launch requires local variables and forwards options to Wrangler', () 
     mkdirSync(join(dir, 'scripts'));
     mkdirSync(join(dir, 'bin'));
     mkdirSync(join(dir, 'env'));
+    mkdirSync(join(dir, 'src', 'api'), { recursive: true });
     copyFileSync(join(root, 'scripts', 'launch-api.sh'), join(dir, 'scripts', 'launch-api.sh'));
     const log = join(dir, 'calls');
     writeFileSync(join(dir, 'bin', 'npx'), `#!/usr/bin/env node
@@ -80,14 +81,14 @@ require('node:fs').writeFileSync(process.env.MOCK_LOG, JSON.stringify({
     const started = run();
     assert.equal(started.status, 0, started.stderr);
     assert.deepEqual(JSON.parse(readFileSync(log, 'utf8')), {
-      args: ['wrangler', 'dev', '--config', 'src/api/wrangler.jsonc', '--env-file', join(dir, 'env', '.dev.vars'), '--port', '9999'],
-      cwd: realpathSync(dir),
+      args: ['cf', 'dev', '--', '--env-file', join(dir, 'env', '.dev.vars'), '--port', '9999'],
+      cwd: join(realpathSync(dir), 'src', 'api'),
     });
     writeFileSync(join(dir, 'env', '.dev.vars.api'), 'ALLOWED_ORIGINS=https://example.test\n');
     const overridden = run();
     assert.equal(overridden.status, 0, overridden.stderr);
     assert.deepEqual(JSON.parse(readFileSync(log, 'utf8')).args, [
-      'wrangler', 'dev', '--config', 'src/api/wrangler.jsonc',
+      'cf', 'dev', '--',
       '--env-file', join(dir, 'env', '.dev.vars'), '--env-file', join(dir, 'env', '.dev.vars.api'), '--port', '9999',
     ]);
   } finally {
@@ -100,8 +101,8 @@ test('API deployment forwards options to the configured Worker', () => {
   assert.equal(result.status, 0);
   assert.deepEqual(result.calls, [{
     command: 'npx',
-    args: ['wrangler', 'deploy', '--config', 'src/api/wrangler.jsonc', '--dry-run'],
-    cwd: root,
+    args: ['cf', 'deploy', '--dry-run'],
+    cwd: join(root, 'src', 'api'),
   }]);
 });
 
@@ -111,6 +112,7 @@ test('API deployment validates production settings and sends only API bindings',
     mkdirSync(join(dir, 'scripts'));
     mkdirSync(join(dir, 'bin'));
     mkdirSync(join(dir, 'env'));
+    mkdirSync(join(dir, 'src', 'api'), { recursive: true });
     copyFileSync(join(root, 'scripts', 'deploy-api.sh'), join(dir, 'scripts', 'deploy-api.sh'));
     const log = join(dir, 'calls');
     writeFileSync(join(dir, 'bin', 'npx'), `#!/usr/bin/env node
@@ -139,7 +141,7 @@ fs.writeFileSync(process.env.MOCK_LOG, JSON.stringify({
     const deployed = run(['--env', 'staging']);
     assert.equal(deployed.status, 0, deployed.stderr);
     assert.deepEqual(JSON.parse(readFileSync(log, 'utf8')), {
-      args: ['wrangler', 'deploy', '--config', 'src/api/wrangler.jsonc', '--secrets-file', '/dev/stdin', '--env', 'staging'],
+      args: ['cf', 'deploy', '--secrets-file', '/dev/stdin', '--env', 'staging'],
       secrets: { TURSO_DATABASE_URL: 'libsql://db', TURSO_AUTH_TOKEN: 'literal$VALUE', ALLOWED_ORIGINS: 'https://api.example.test' },
     });
     assert.doesNotMatch(deployed.stdout + deployed.stderr, /literal\$VALUE/);

@@ -7,11 +7,9 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const outdir = path.join(repo, '.wrangler', 'smoke-build');
-execFileSync('npx', ['wrangler', 'deploy', '--dry-run', '--outdir', outdir, '--config', 'src/api/wrangler.jsonc'], {
-  cwd: repo,
-  stdio: 'pipe',
-});
+const apiDir = path.join(repo, 'src', 'api');
+execFileSync('npx', ['cf', 'build'], { cwd: apiDir, stdio: 'pipe' });
+const outdir = path.join(apiDir, '.cloudflare', 'output', 'v1', 'workers', 'default', 'bundle');
 const worker = (await import(pathToFileURL(path.join(outdir, 'index.js')).href + `?t=${Date.now()}`)).default;
 
 const db = new DatabaseSync(':memory:');

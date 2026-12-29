@@ -15,7 +15,7 @@ before changing the UI.
 - The Cloudflare Worker API is `src/api/` and uses Turso. `database/schema.sql`
   defines the only table, `chants`.
 - The web Worker adapter is `src/cloudflare/server.mjs`; Wrangler configs are
-  `src/web/wrangler.jsonc` (web) and `src/api/wrangler.jsonc` (API).
+  `src/web/cloudflare.config.ts` (web) and `src/api/cloudflare.config.ts` (API).
 - `scripts/` holds env, build, launch, deploy, and EAS config helpers. `tests/`
   holds Node tests and the API smoke test.
 
