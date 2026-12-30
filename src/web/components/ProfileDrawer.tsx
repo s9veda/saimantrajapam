@@ -5,7 +5,14 @@ import { ArrowRight, MapPin } from 'lucide-react-native';
 import { ProfileDrawer as SharedProfileDrawer, type DrawerSection, fg } from '@saicommons/drawer';
 import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/i18n';
+import { colors } from '@/lib/theme';
 import '@/services/saicommons';
+
+const drawerTheme = {
+  primary: colors.primary, primaryLight: colors.primaryTint, ok: colors.primary, accent: colors.primaryDeep,
+  text: colors.ink, muted: colors.muted, border: colors.line,
+  addButton: colors.primaryDeep, headingText: colors.white, introText: colors.white,
+};
 
 export function ProfileDrawer({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { user, logout, completeSharedSignIn } = useAuth();
@@ -25,7 +32,7 @@ export function ProfileDrawer({ visible, onClose }: { visible: boolean; onClose:
         }}
         style={ctx.styles.managementButton}
       >
-        <MapPin color="#2F4F3E" size={17} />
+        <MapPin color={fg(colors.primary)} size={17} />
         <View style={{ flex: 1 }}>
           <Text style={ctx.styles.sectionTitle}>{t('adminMap.title')}</Text>
           <Text style={{ color: fg(ctx.colors.muted), fontSize: 10, marginTop: 4 }}>{t('adminMap.hint')}</Text>
@@ -37,6 +44,7 @@ export function ProfileDrawer({ visible, onClose }: { visible: boolean; onClose:
 
   return (
     <SharedProfileDrawer
+      theme={drawerTheme}
       visible={visible}
       user={user}
       onClose={onClose}

@@ -3,7 +3,8 @@ import en from '../en/app';
 export default {
   ...en,
   datePicker: { selectDate: 'Choisir une date', done: 'Terminé', year: 'Année', month: 'Mois', day: 'Jour', close: 'Fermer', closeModal: 'Fermer la fenêtre' },
-  app: { title: 'Sri Sathya Sai Mantra Japam' },
+  connection: { online: 'En ligne', offline: 'Hors ligne' },
+  app: { title: 'Sai Mantra Japam' },
   tabs: { dashboard: 'Tableau de bord', breakdown: 'Détail' },
   dashboard: { ...en.dashboard, totalCount: 'Total', submitJapam: 'Soumettre votre nombre de récitations' },
   breakdown: { title: 'Détail quotidien', summary: 'Résumé', totalDays: 'Nombre de jours', totalChants: 'Total des récitations', dailyAverage: 'Moyenne quotidienne', anonymous: 'Anonyme', all: 'Tous' },

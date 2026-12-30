@@ -14,7 +14,7 @@ export default function TabLayout() {
       screenOptions={{
         header: () => <AppHeader />,
         sceneStyle: { backgroundColor: bg(colors.paper) },
-        tabBarActiveTintColor: fg(colors.forest),
+        tabBarActiveTintColor: fg(colors.primary),
         tabBarInactiveTintColor: fg(colors.muted),
         tabBarStyle: {
           backgroundColor: bg(colors.surface),

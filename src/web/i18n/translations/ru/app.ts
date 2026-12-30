@@ -2,6 +2,7 @@ import en from '../en/app';
 
 export default {
   ...en,
+  connection: { online: 'В сети', offline: 'Не в сети' },
   datePicker: { selectDate: 'Выбрать дату', done: 'Готово', year: 'Год', month: 'Месяц', day: 'День', close: 'Закрыть', closeModal: 'Закрыть окно' },
   tabs: { dashboard: 'Главная', breakdown: 'Подробности' },
   dashboard: { ...en.dashboard, totalCount: 'Общее количество', submitJapam: 'Отправить количество повторений' },

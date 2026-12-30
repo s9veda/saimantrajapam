@@ -32,6 +32,7 @@ export function Histogram({ data, style }: HistogramProps) {
               style={[
                 styles.bar,
                 {
+                  backgroundColor: colors.primary,
                   width: `${Math.round((row.count / max) * 100)}%`,
                 },
               ]}
@@ -65,13 +66,12 @@ const styles = themed(StyleSheet.create({
   barWrapper: {
     flex: 1,
     height: 34,
-    backgroundColor: colors.sage,
+    backgroundColor: colors.primaryTint,
     borderRadius: 10,
     overflow: 'hidden',
   },
   bar: {
     height: '100%',
-    backgroundColor: colors.saffron,
     borderRadius: 10,
   },
   count: {

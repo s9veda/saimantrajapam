@@ -2,6 +2,7 @@ import type { Env } from './env';
 import { refuseNonAdmin } from './auth';
 import { clientIp, requestLocation } from './geo';
 import { json, readJson } from './http';
+import { cachedQuery } from './cache';
 import { query } from './turso';
 
 const missingConfig = () => json(500, { error: 'Server is not configured' });
@@ -13,8 +14,8 @@ export async function aggregate(_req: Request, env: Env): Promise<Response> {
   if (!hasDb(env)) return missingConfig();
   try {
     const [totalResult, dailyResult] = await Promise.all([
-      query(env, 'SELECT COALESCE(SUM(count), 0) AS total FROM chants'),
-      query(env, 'SELECT date, SUM(count) AS count FROM chants GROUP BY date ORDER BY date DESC'),
+      cachedQuery(env, 'SELECT COALESCE(SUM(count), 0) AS total FROM chants'),
+      cachedQuery(env, 'SELECT date, SUM(count) AS count FROM chants GROUP BY date ORDER BY date DESC'),
     ]);
     return json(200, {
       ok: true,
@@ -34,7 +35,7 @@ export async function adminLocations(req: Request, env: Env): Promise<Response> 
   if (refused) return refused;
   try {
     const [places, totals] = await Promise.all([
-      query(
+      cachedQuery(
         env,
         `SELECT COALESCE(country, 'Unknown') AS country, COALESCE(city, 'Unknown') AS city,
                 AVG(latitude) AS latitude, AVG(longitude) AS longitude,
@@ -45,7 +46,7 @@ export async function adminLocations(req: Request, env: Env): Promise<Response> 
          ORDER BY chants DESC`,
       ),
       // A person who chants from two places is one user here.
-      query(
+      cachedQuery(
         env,
         `SELECT COUNT(DISTINCT user_id) AS users, COALESCE(SUM(count), 0) AS chants,
                 COALESCE(SUM(CASE WHEN latitude IS NULL OR longitude IS NULL THEN count ELSE 0 END), 0) AS unmapped
@@ -81,7 +82,7 @@ export async function userDaily(req: Request, env: Env): Promise<Response> {
   const userId = params.get('user_id')?.trim();
   if (!anonymous && (!userId || userId.length > 128)) return json(400, { error: 'Invalid user_id' });
   try {
-    const result = await query(
+    const result = await cachedQuery(
       env,
       `SELECT date, SUM(count) AS count FROM chants WHERE ${anonymous ? 'user_id IS NULL' : 'user_id = ?'}
        GROUP BY date ORDER BY date DESC`,

@@ -1,6 +1,7 @@
 export default {
+  connection: { online: 'ऑनलाइन', offline: 'ऑफ़लाइन' },
   datePicker: { selectDate: 'तारीख चुनें', done: 'पूर्ण', year: 'वर्ष', month: 'महीना', day: 'दिन', close: 'बंद करें', closeModal: 'विंडो बंद करें' },
-  app: { title: 'श्री सत्य साई मंत्र जपम्' },
+  app: { title: 'Sai Mantra Japam' },
   tabs: { dashboard: 'डैशबोर्ड', breakdown: 'विवरण' },
   dashboard: { totalCount: 'कुल संख्या', submitJapam: 'अपनी जप संख्या जमा करें' },
   breakdown: {

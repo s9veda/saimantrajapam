@@ -24,7 +24,7 @@ export default function BreakdownScreen() {
       <ScrollView
         style={screenStyles.scrollView}
         refreshControl={
-          <RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.saffron]} />
+          <RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.primary]} />
         }
         contentContainerStyle={screenStyles.content}
       >
@@ -40,7 +40,7 @@ export default function BreakdownScreen() {
                   onPress={() => setScope(value)}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: scope === value }}
-                  style={[styles.filterOption, scope === value && styles.filterOptionActive]}
+                  style={[styles.filterOption, scope === value && { backgroundColor: colors.primary }]}
                 >
                   <Text style={[styles.filterText, scope === value && styles.filterTextActive]}>{value === 'my' ? user?.name ?? t('breakdown.anonymous') : t('breakdown.all')}</Text>
                 </Pressable>
@@ -104,9 +104,6 @@ const styles = themed(StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
   },
-  filterOptionActive: {
-    backgroundColor: colors.forest,
-  },
   filterText: {
     fontSize: 13,
     fontWeight: '600',
@@ -125,7 +122,7 @@ const styles = themed(StyleSheet.create({
   summaryTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: colors.forest,
+    color: colors.primary,
     marginBottom: 16,
     fontFamily: 'Inter_700Bold',
   },

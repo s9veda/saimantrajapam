@@ -24,7 +24,7 @@ export const screenStyles = themed(StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: '700',
-    color: colors.forest,
+    color: colors.primary,
     textAlign: 'center',
     fontFamily: 'Inter_700Bold',
   },

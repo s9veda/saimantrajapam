@@ -20,18 +20,18 @@ const sizeStyles = {
 } as const;
 
 const gradientColors = {
-  primary: [colors.saffron, colors.saffronSoft] as const,
+  primary: [colors.primary, colors.primary] as const,
   outline: ['transparent', 'transparent'] as const,
 };
 
 const textColors = {
   primary: colors.white,
-  outline: colors.saffron,
+  outline: colors.primary,
 };
 
 const borderStyles = {
   primary: { borderWidth: 0 },
-  outline: { borderWidth: 2, borderColor: colors.saffron },
+  outline: { borderWidth: 2, borderColor: colors.primary },
 };
 
 export function Button({
@@ -133,7 +133,7 @@ const styles = themed(StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
-    shadowColor: colors.forest,
+    shadowColor: colors.primaryDeep,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.14,
     shadowRadius: 18,

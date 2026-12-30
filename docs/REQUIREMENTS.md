@@ -9,7 +9,7 @@ Functional scope of Sai Mantra Japam: one Expo app for iOS, Android, and web, wi
 5. **Profile drawer** — shared Sai Commons drawer for login/register, logout, language selection, feedback, App Store review access (email+password, enabled when configured in Sai Commons and the app), and management screens for permitted users (centers, users, feedback).
    The drawer also links to the privacy policy and lets users delete their account; deletion keeps data for restoring, and permanent deletion by an administrator unlinks their chant counts, which stay in the totals without user ID, name, or IP address.
 6. **Localization** — English, Spanish, Hindi, French, Italian, Russian, Telugu, and Tamil. System language is the default; the selection is saved locally. Web URLs do not include a locale prefix.
-7. **Platforms** — iOS, Android, web (SSR) from one codebase.
+7. **Platforms** — iOS, Android, web (single-page app) from one codebase.
 8. **Hosting** — web (`saimantrajapam.s9veda.org`) and API (`saimantrajapam-api.s9veda.org`) are served by Cloudflare Workers.
 
 Sai Commons owns sessions and OTPs. The chants API does not authenticate submitted attribution fields and must not expose raw backend errors to clients.

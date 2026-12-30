@@ -2,6 +2,7 @@ import en from '../en/app';
 
 export default {
   ...en,
+  connection: { online: 'ఆన్‌లైన్', offline: 'ఆఫ్‌లైన్' },
   datePicker: { selectDate: 'తేదీని ఎంచుకోండి', done: 'పూర్తయింది', year: 'సంవత్సరం', month: 'నెల', day: 'రోజు', close: 'మూసివేయండి', closeModal: 'విండోను మూసివేయండి' },
   tabs: { dashboard: 'ముఖ్య పేజీ', breakdown: 'వివరాలు' },
   dashboard: { ...en.dashboard, totalCount: 'మొత్తం సంఖ్య', submitJapam: 'మీ జప సంఖ్యను పంపండి' },

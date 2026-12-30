@@ -2,7 +2,7 @@
 
 ```
 Browser / iOS / Android ──► Expo app (src/, screens in src/web)
-   web: Cloudflare Worker "saimantrajapam-web" (src/web/cloudflare.config.ts, SSR via expo-server)
+   web: Cloudflare Worker "saimantrajapam-web" (src/web/cloudflare.config.ts, static single-page app)
    ├─► Sai Commons API ─► Sai Commons Turso, Brevo (auth, registration, OTP, management, feedback)
    └─► Mantra API Worker ─► Mantra Turso (`chants` table)
 ```
@@ -68,14 +68,11 @@ otherwise entries are exact origins or support wildcard ports and one-level
 wildcard subdomains.
 
 ## Web on Cloudflare
-- Web install: `src/web/app/+html.tsx` links `src/public/manifest.json` and `apple-touch-icon.png` (Home Screen icon); `icon-192.png` and `icon-512.png` are listed in the manifest.
-`expo export -p web` from `src/` produces `src/dist/client` (static assets) and
-`src/dist/server` (SSR render and routes manifest). `src/cloudflare/server.mjs`
-wires `createRequestHandler({build:'./server'})`; `src/web/cloudflare.config.ts`
-uploads server files as CommonJS (`.js`), Text (`.json`), and Data (`.map`)
-modules because the adapter loads them with dynamic `import()`, and serves the
-`saimantrajapam-web` Worker on `saimantrajapam.s9veda.org/*` in zone
-`s9veda.org`. The API Worker `saimantrajapam-api` runs separately on the custom
+- Web install: `src/public/index.html` links `src/public/manifest.json` and `apple-touch-icon.png` (Home Screen icon); `saimantrajapam-192.png` and `saimantrajapam-512.png` are listed in the manifest.
+`expo export -p web` from `src/` produces static files in `src/dist`.
+`src/web/cloudflare.config.ts` serves them as the `saimantrajapam-web` Worker on
+`saimantrajapam.s9veda.org/*` in zone `s9veda.org`, answering unknown paths with
+`index.html`. The API Worker `saimantrajapam-api` runs separately on the custom
 domain `saimantrajapam-api.s9veda.org`.
 
 ## Shared profile drawer
@@ -86,10 +83,17 @@ Rebuild and sync the tarball, installed copy, and lockfile integrity as
 described in `README.md` and `AGENTS.md`.
 
 ## Known limitations
-- SSR always renders English; the saved locale applies after hydration.
 - The API trusts submitted `user_id` and `name` fields for display attribution.
 - `GET /daily?user_id=` is public, so anyone who knows a user ID can read that
   user's daily totals.
 - Signed-out users' "Anonymous" breakdown is every anonymous submission, not
   only their own.
 - There is no upper limit on a submitted count and no rate limit.
+
+## Database read caching
+
+`src/api/cache.ts` keeps the results of read queries in Cloudflare's cache (`cachedQuery`), so repeat requests do not reach Turso. Any write through `turso.ts` drops the entries at once in the data centre that made it; other data centres, and changes made outside the API (scripts, the Turso shell), show up when the entry expires (60 seconds). Use `cachedQuery` only for screens that read, never for a check ahead of a write. Cached keys are on `https://saimantrajapam-api.s9veda.org/__db-cache/`; change it in `cache.ts` if the API's domain changes.
+
+## Offline
+
+The last totals and daily history are kept on the device (`src/web/services/savedResponses.ts`) and shown when the API cannot be reached. Submitting needs a connection. A header dot shows green when the API answers and red when it does not (`src/web/lib/useOnline.ts`).

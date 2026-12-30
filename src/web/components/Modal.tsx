@@ -124,7 +124,7 @@ const styles = themed(StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '700',
-    color: colors.forest,
+    color: colors.primary,
     marginBottom: 6,
     fontFamily: 'Inter_700Bold',
   },

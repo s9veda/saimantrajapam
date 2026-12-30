@@ -2,6 +2,7 @@ import en from '../en/app';
 
 export default {
   ...en,
+  connection: { online: 'Online', offline: 'Non in linea' },
   datePicker: { selectDate: 'Seleziona data', done: 'Fine', year: 'Anno', month: 'Mese', day: 'Giorno', close: 'Chiudi', closeModal: 'Chiudi finestra' },
   tabs: { dashboard: 'Riepilogo', breakdown: 'Dettagli' },
   dashboard: { ...en.dashboard, totalCount: 'Conteggio totale', submitJapam: 'Invia il numero delle tue recitazioni' },

@@ -37,7 +37,7 @@ export function LocationMap({ locations, selected, onSelect, zoom, onZoom }: Loc
       <View style={styles.map}>
         <Svg width="100%" height="100%" viewBox={`${left} ${top} ${width} ${height}`}>
           <Rect x={0} y={0} width={MAP_WIDTH} height={MAP_HEIGHT} fill={colors.paper} />
-          <Path d={LAND_PATH} fill={colors.sage} />
+          <Path d={LAND_PATH} fill={colors.primaryTint} />
           {locations.map((place, index) => {
             const { x, y } = project(place.longitude, place.latitude);
             return (
@@ -46,7 +46,7 @@ export function LocationMap({ locations, selected, onSelect, zoom, onZoom }: Loc
                 cx={x}
                 cy={y}
                 r={radius(place.chants)}
-                fill={index === selected ? colors.forest : colors.saffron}
+                fill={index === selected ? colors.ink : colors.primary}
                 fillOpacity={index === selected ? 0.95 : 0.65}
                 stroke={colors.white}
                 strokeWidth={0.5 / zoom}
@@ -97,5 +97,5 @@ const styles = themed(StyleSheet.create({
   zoomRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 8 },
   zoomButton: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
   zoomDisabled: { opacity: 0.35 },
-  zoomText: { fontSize: 20, color: colors.forest },
+  zoomText: { fontSize: 20, color: colors.primary },
 }));

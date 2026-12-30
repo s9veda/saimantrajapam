@@ -56,7 +56,7 @@ export default function DashboardScreen() {
   return (
     <View style={styles.container}>
       <ScrollView
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.saffron]} />}
+        refreshControl={<RefreshControl refreshing={loading} onRefresh={refreshData} colors={[colors.primary]} />}
         contentContainerStyle={styles.content}
       >
         <LinearGradient colors={[bg(colors.paper), bg(colors.paper)]} style={styles.gradient}>
@@ -71,7 +71,7 @@ export default function DashboardScreen() {
 
           {user ? (
             <View style={styles.userRow}>
-              <Ionicons name="person-circle-outline" size={22} color={fg(colors.saffron)} />
+              <Ionicons name="person-circle-outline" size={22} color={fg(colors.primary)} />
               <Text style={styles.userText}>{t('submit.submittingAs')} {user.name}</Text>
             </View>
           ) : (
@@ -125,7 +125,7 @@ const styles = themed(StyleSheet.create({
   photo: { width: '100%', height: 200 },
   totalCard: { alignItems: 'center' },
   totalLabel: { fontSize: 14, color: colors.muted, fontFamily: 'Inter_600SemiBold' },
-  totalValue: { fontSize: 44, color: colors.saffron, fontFamily: 'Inter_800ExtraBold' },
+  totalValue: { fontSize: 44, color: colors.primary, fontFamily: 'Inter_800ExtraBold' },
   userRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   userText: { fontSize: 14, color: colors.ink },
   hint: { textAlign: 'center', fontSize: 13, color: colors.muted },

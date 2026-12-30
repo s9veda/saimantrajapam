@@ -1,6 +1,7 @@
 export default {
   datePicker: { selectDate: 'Seleccionar fecha', done: 'Listo', year: 'Año', month: 'Mes', day: 'Día', close: 'Cerrar', closeModal: 'Cerrar ventana' },
-  app: { title: 'Sri Sathya Sai Mantra Japam' },
+  connection: { online: 'En línea', offline: 'Sin conexión' },
+  app: { title: 'Sai Mantra Japam' },
   tabs: { dashboard: 'Panel', breakdown: 'Desglose' },
   dashboard: { totalCount: 'Total General', submitJapam: 'Enviar tu cuenta de cantos' },
   breakdown: {

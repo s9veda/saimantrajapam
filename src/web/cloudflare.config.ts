@@ -1,15 +1,14 @@
-import { bindings, defineConfig, triggers } from "cf/config";
+import { defineConfig, triggers } from "cf/config";
 
 export default defineConfig({
 	worker: {
 		name: "saimantrajapam-web",
 		compatibilityDate: "2025-10-01",
-		compatibilityFlags: [
-			"nodejs_compat",
-		],
-		entrypoint: "../cloudflare/server.mjs",
 		observability: {
 			enabled: true,
+		},
+		assets: {
+			notFoundHandling: "single-page-application",
 		},
 		triggers: [
 			triggers.fetch({
@@ -17,8 +16,5 @@ export default defineConfig({
 				zone: "s9veda.org",
 			}),
 		],
-		env: {
-			ASSETS: bindings.assets(),
-		},
 	},
 });

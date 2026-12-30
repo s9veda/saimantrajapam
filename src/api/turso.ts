@@ -1,3 +1,5 @@
+import { invalidate } from './cache';
+
 export interface TursoEnv { TURSO_DATABASE_URL?: string; TURSO_AUTH_TOKEN?: string }
 
 export type SqlValue = string | number | null;
@@ -49,5 +51,12 @@ async function pipeline(env: TursoEnv, statements: Array<{ sql: string; args?: S
 
 /** Runs one statement through Turso's HTTP (Hrana) pipeline API. */
 export async function query(env: TursoEnv, sql: string, args: SqlValue[] = []): Promise<QueryResult> {
-  return (await pipeline(env, [{ sql, args }]))[0];
+  const run = async () => (await pipeline(env, [{ sql, args }]))[0];
+  if (/^\s*SELECT\b/i.test(sql)) return run();
+  // Also after a failure: the write may have reached the database.
+  try {
+    return await run();
+  } finally {
+    await invalidate(env.TURSO_DATABASE_URL ?? '');
+  }
 }

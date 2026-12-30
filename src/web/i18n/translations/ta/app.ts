@@ -2,6 +2,7 @@ import en from '../en/app';
 
 export default {
   ...en,
+  connection: { online: 'இணைப்பில்', offline: 'இணைப்பு இல்லை' },
   datePicker: { selectDate: 'தேதியைத் தேர்ந்தெடுக்கவும்', done: 'முடிந்தது', year: 'ஆண்டு', month: 'மாதம்', day: 'நாள்', close: 'மூடு', closeModal: 'சாளரத்தை மூடு' },
   tabs: { dashboard: 'முகப்புப் பக்கம்', breakdown: 'விவரங்கள்' },
   dashboard: { ...en.dashboard, totalCount: 'மொத்த எண்ணிக்கை', submitJapam: 'உங்கள் ஜப எண்ணிக்கையைச் சமர்ப்பிக்கவும்' },

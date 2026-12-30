@@ -61,7 +61,7 @@ function LocationsContent() {
       <ScrollView
         style={screenStyles.scrollView}
         contentContainerStyle={styles.content}
-        refreshControl={<RefreshControl refreshing={busy} onRefresh={() => void load()} colors={[colors.saffron]} />}
+        refreshControl={<RefreshControl refreshing={busy} onRefresh={() => void load()} colors={[colors.primary]} />}
       >
         <Text style={screenStyles.title}>{t('adminMap.title')}</Text>
         {data ? (
@@ -119,13 +119,13 @@ const styles = themed(StyleSheet.create({
   totals: { flexDirection: 'row', justifyContent: 'space-around' },
   total: { alignItems: 'center' },
   label: { textTransform: 'capitalize' },
-  totalValue: { fontSize: 24, color: colors.saffron, fontFamily: 'Inter_800ExtraBold' },
+  totalValue: { fontSize: 24, color: colors.primary, fontFamily: 'Inter_800ExtraBold' },
   muted: { fontSize: 12, color: colors.muted, fontFamily: 'Inter_400Regular' },
   chosen: { marginTop: 8, fontSize: 14, color: colors.ink, textAlign: 'center', fontFamily: 'Inter_600SemiBold' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: 10, borderRadius: 10 },
-  rowSelected: { backgroundColor: colors.sage },
+  rowSelected: { backgroundColor: colors.primaryTint },
   place: { flex: 1, fontSize: 14, color: colors.ink, fontFamily: 'Inter_600SemiBold' },
   counts: { alignItems: 'flex-end' },
-  chants: { fontSize: 14, color: colors.saffron, fontFamily: 'Inter_700Bold' },
+  chants: { fontSize: 14, color: colors.primary, fontFamily: 'Inter_700Bold' },
   note: { fontSize: 12, color: colors.muted, textAlign: 'center', fontFamily: 'Inter_400Regular' },
 }));

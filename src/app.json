@@ -4,7 +4,7 @@
     "slug": "saimantrajapam",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./web/assets/mantra-icon.png",
+    "icon": "./web/assets/saimantrajapam.png",
     "userInterfaceStyle": "automatic",
     "scheme": "saimantrajapam",
     "ios": {
@@ -23,16 +23,16 @@
     "android": {
       "package": "org.s9veda.saimantrajapam",
       "adaptiveIcon": {
-        "backgroundColor": "#21483B",
-        "foregroundImage": "./web/assets/mantra-android-foreground.png",
-        "monochromeImage": "./web/assets/mantra-android-monochrome.png"
+        "backgroundColor": "#000000",
+        "foregroundImage": "./web/assets/saimantrajapam-android-foreground.png",
+        "monochromeImage": "./web/assets/saimantrajapam-android-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "bundler": "metro",
-      "favicon": "./web/assets/mantra-favicon.png"
+      "favicon": "./web/assets/saimantrajapam-favicon.png"
     },
     "plugins": [
       [

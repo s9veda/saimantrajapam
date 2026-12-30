@@ -83,7 +83,7 @@ export function DateInput({
                   accessibilityLabel={`${t('datePicker.year')} −1`}
                   disabled={year <= Number(minimum.slice(0, 4))}
                 >
-                  <Ionicons name="chevron-up" size={24} color={fg(colors.saffron)} />
+                  <Ionicons name="chevron-up" size={24} color={fg(colors.primary)} />
                 </TouchableOpacity>
                 <Text style={styles.pickerValue}>{year}</Text>
                 <TouchableOpacity
@@ -93,7 +93,7 @@ export function DateInput({
                   accessibilityLabel={`${t('datePicker.year')} +1`}
                   disabled={year >= Number(maximum.slice(0, 4))}
                 >
-                  <Ionicons name="chevron-down" size={24} color={fg(colors.saffron)} />
+                  <Ionicons name="chevron-down" size={24} color={fg(colors.primary)} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -106,7 +106,7 @@ export function DateInput({
                   accessibilityRole="button"
                   accessibilityLabel={`${t('datePicker.month')} −1`}
                 >
-                  <Ionicons name="chevron-up" size={24} color={fg(colors.saffron)} />
+                  <Ionicons name="chevron-up" size={24} color={fg(colors.primary)} />
                 </TouchableOpacity>
                 <Text style={styles.pickerValue}>{new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2020, month - 1, 1)))}</Text>
                 <TouchableOpacity
@@ -115,7 +115,7 @@ export function DateInput({
                   accessibilityRole="button"
                   accessibilityLabel={`${t('datePicker.month')} +1`}
                 >
-                  <Ionicons name="chevron-down" size={24} color={fg(colors.saffron)} />
+                  <Ionicons name="chevron-down" size={24} color={fg(colors.primary)} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -129,7 +129,7 @@ export function DateInput({
                   accessibilityLabel={`${t('datePicker.day')} −1`}
                   disabled={day <= 1}
                 >
-                  <Ionicons name="chevron-up" size={24} color={fg(colors.saffron)} />
+                  <Ionicons name="chevron-up" size={24} color={fg(colors.primary)} />
                 </TouchableOpacity>
                 <Text style={styles.pickerValue}>{String(day).padStart(2, '0')}</Text>
                 <TouchableOpacity
@@ -139,7 +139,7 @@ export function DateInput({
                   accessibilityLabel={`${t('datePicker.day')} +1`}
                   disabled={day >= maxDay}
                 >
-                  <Ionicons name="chevron-down" size={24} color={fg(colors.saffron)} />
+                  <Ionicons name="chevron-down" size={24} color={fg(colors.primary)} />
                 </TouchableOpacity>
               </View>
             </View>

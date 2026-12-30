@@ -17,7 +17,7 @@ export default function RootLayout() {
   if (Platform.OS !== 'web' && !fontsLoaded && !fontError) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color={fg(colors.saffron)} />
+        <ActivityIndicator size="large" color={fg(colors.primary)} />
       </View>
     );
   }
