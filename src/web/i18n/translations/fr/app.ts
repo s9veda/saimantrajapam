@@ -2,6 +2,12 @@ import en from '../en/app';
 
 export default {
   ...en,
+  "nav": {
+    "useBottomTabs": "Onglets en bas",
+    "useLeftNav": "Navigation à gauche",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
   datePicker: { selectDate: 'Choisir une date', done: 'Terminé', year: 'Année', month: 'Mois', day: 'Jour', close: 'Fermer', closeModal: 'Fermer la fenêtre' },
   connection: { online: 'En ligne', offline: 'Hors ligne' },
   app: { title: 'Sai Mantra Japam' },

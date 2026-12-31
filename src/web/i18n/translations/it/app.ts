@@ -2,6 +2,12 @@ import en from '../en/app';
 
 export default {
   ...en,
+  "nav": {
+    "useBottomTabs": "Usa schede in basso",
+    "useLeftNav": "Usa navigazione a sinistra",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu"
+  },
   connection: { online: 'Online', offline: 'Non in linea' },
   datePicker: { selectDate: 'Seleziona data', done: 'Fine', year: 'Anno', month: 'Mese', day: 'Giorno', close: 'Chiudi', closeModal: 'Chiudi finestra' },
   tabs: { dashboard: 'Riepilogo', breakdown: 'Dettagli' },

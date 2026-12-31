@@ -2,6 +2,12 @@ import en from '../en/app';
 
 export default {
   ...en,
+  "nav": {
+    "useBottomTabs": "Вкладки снизу",
+    "useLeftNav": "Навигация слева",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню"
+  },
   connection: { online: 'В сети', offline: 'Не в сети' },
   datePicker: { selectDate: 'Выбрать дату', done: 'Готово', year: 'Год', month: 'Месяц', day: 'День', close: 'Закрыть', closeModal: 'Закрыть окно' },
   tabs: { dashboard: 'Главная', breakdown: 'Подробности' },

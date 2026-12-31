@@ -1,4 +1,10 @@
 export default {
+  "nav": {
+    "useBottomTabs": "Use bottom tabs",
+    "useLeftNav": "Use left navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
   datePicker: { selectDate: 'Select date', done: 'Done', year: 'Year', month: 'Month', day: 'Day', close: 'Close', closeModal: 'Close modal' },
   connection: { online: 'Online', offline: 'Offline' },
   app: { title: 'Sai Mantra Japam' },

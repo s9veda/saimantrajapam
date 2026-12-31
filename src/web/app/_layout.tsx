@@ -4,6 +4,7 @@ import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { Slot } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, Inter_400Regular, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold } from '@expo-google-fonts/inter';
+import { AppShell } from '@/components/AppShell';
 import { AppProvider } from '@/context/AppContext';
 import { AuthProvider } from '@/context/AuthContext';
 import { LocaleProvider } from '@/i18n';
@@ -28,7 +29,9 @@ export default function RootLayout() {
         <AuthProvider>
           <AppProvider>
             <ThemeRoot>
-              <Slot />
+              <AppShell>
+                <Slot />
+              </AppShell>
             </ThemeRoot>
           </AppProvider>
         </AuthProvider>

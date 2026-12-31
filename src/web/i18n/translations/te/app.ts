@@ -2,6 +2,12 @@ import en from '../en/app';
 
 export default {
   ...en,
+  "nav": {
+    "useBottomTabs": "కింద ట్యాబ్‌లు వాడండి",
+    "useLeftNav": "ఎడమ నావిగేషన్ వాడండి",
+    "openMenu": "మెనూ తెరవండి",
+    "closeMenu": "మెనూ మూసివేయండి"
+  },
   connection: { online: 'ఆన్‌లైన్', offline: 'ఆఫ్‌లైన్' },
   datePicker: { selectDate: 'తేదీని ఎంచుకోండి', done: 'పూర్తయింది', year: 'సంవత్సరం', month: 'నెల', day: 'రోజు', close: 'మూసివేయండి', closeModal: 'విండోను మూసివేయండి' },
   tabs: { dashboard: 'ముఖ్య పేజీ', breakdown: 'వివరాలు' },

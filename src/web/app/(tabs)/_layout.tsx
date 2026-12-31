@@ -2,21 +2,23 @@ import React from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/i18n';
-import { AppHeader } from '@/components/AppHeader';
+import { useNavLayout } from '@/lib/navLayout';
 import { colors } from '@/lib/theme';
 import { bg, fg, line } from '@saicommons/drawer';
 
 export default function TabLayout() {
   const { t } = useTranslation();
-  
+  const isLeftNav = useNavLayout() === 'left';
+
   return (
     <Tabs
       screenOptions={{
-        header: () => <AppHeader />,
+        headerShown: false,
         sceneStyle: { backgroundColor: bg(colors.paper) },
         tabBarActiveTintColor: fg(colors.primary),
         tabBarInactiveTintColor: fg(colors.muted),
         tabBarStyle: {
+          display: isLeftNav ? 'none' : 'flex',
           backgroundColor: bg(colors.surface),
           borderTopWidth: 1,
           borderTopColor: line(colors.line),

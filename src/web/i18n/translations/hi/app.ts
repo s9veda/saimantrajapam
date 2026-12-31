@@ -1,4 +1,10 @@
 export default {
+  "nav": {
+    "useBottomTabs": "नीचे टैब दिखाएँ",
+    "useLeftNav": "बाईं ओर नेविगेशन दिखाएँ",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें"
+  },
   connection: { online: 'ऑनलाइन', offline: 'ऑफ़लाइन' },
   datePicker: { selectDate: 'तारीख चुनें', done: 'पूर्ण', year: 'वर्ष', month: 'महीना', day: 'दिन', close: 'बंद करें', closeModal: 'विंडो बंद करें' },
   app: { title: 'Sai Mantra Japam' },

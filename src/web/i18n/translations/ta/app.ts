@@ -2,6 +2,12 @@ import en from '../en/app';
 
 export default {
   ...en,
+  "nav": {
+    "useBottomTabs": "கீழ் தாவல்களைப் பயன்படுத்து",
+    "useLeftNav": "இடப்பக்க வழிசெலுத்தலைப் பயன்படுத்து",
+    "openMenu": "மெனுவைத் திற",
+    "closeMenu": "மெனுவை மூடு"
+  },
   connection: { online: 'இணைப்பில்', offline: 'இணைப்பு இல்லை' },
   datePicker: { selectDate: 'தேதியைத் தேர்ந்தெடுக்கவும்', done: 'முடிந்தது', year: 'ஆண்டு', month: 'மாதம்', day: 'நாள்', close: 'மூடு', closeModal: 'சாளரத்தை மூடு' },
   tabs: { dashboard: 'முகப்புப் பக்கம்', breakdown: 'விவரங்கள்' },
