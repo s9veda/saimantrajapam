@@ -61,7 +61,7 @@ export function AppHeader() {
         <View style={[styles.actions, isCompact && styles.actionsCompact]}>
           <NavLayoutToggle />
           <ThemeToggle color={colors.primaryDeep} />
-          <ProfileButton user={user} onPress={() => setOpen(true)} color={colors.primaryDeep} dotColor={colors.white} />
+          <ProfileButton user={user} onPress={() => setOpen(true)} color={colors.primaryDeep} />
         </View>
       </DrawerLanguageProvider>
       {open && <ProfileDrawer visible={open} onClose={() => setOpen(false)} />}
@@ -82,7 +82,7 @@ const styles = themed(StyleSheet.create({
   home: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12 },
   containerCompact: { gap: 8, paddingHorizontal: 10 },
   homeCompact: { gap: 8 },
-  appIconDot: { position: 'absolute', right: 0, bottom: 0 },
+  appIconDot: { position: 'absolute', right: -8, bottom: 0 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   actionsCompact: { gap: 4 },
   title: { flex: 1, fontSize: 18, color: colors.white, fontFamily: 'Inter_800ExtraBold' },

@@ -36,7 +36,12 @@ https://saicommons.s9veda.org/privacy
 
 - Each submission stores the sender's IP address and an approximate location (country, city, coordinates) provided by Cloudflare, which hosts the service, including anonymous ones. Declare it as coarse (city-level) location, not precise location: the app does not use GPS or request location permission.
 - Signed-in submissions also store the user ID and name. Accounts use an email address.
+- Initiatives with a daily limit also store a random ID made by the app for that install (not the device's advertising or hardware ID). Declare it as an identifier.
 - Declare coarse location, identifiers, contact information, and usage data (chant counts) accordingly. Nothing is used for tracking or advertising.
+
+## Contact email
+
+s9veda@gmail.com
 
 ## Copyright
 
@@ -47,7 +52,9 @@ https://saicommons.s9veda.org/privacy
 - An account is not required to view the dashboard or submit japam count. Anonymous submissions are allowed.
 - To test signed-in features, use the App Store review account. Open the profile icon, choose "App store review access", and enter the review email and password. The review credentials are set in App Store Connect and in the Sai Commons Worker; they are not stored in the app.
 - Signed-in users see their name on submissions and can use the profile drawer. Users with management permissions also see center, user, and feedback management screens.
-- The Chant locations map is for administrators only, in the profile drawer.
+- The Chant locations tab is for administrators and center editors; editors see only their centers' initiatives.
 - Signed-in users can delete their account from the profile drawer ("Delete account"). Review and administrator accounts cannot be deleted.
 - App language can be changed in the profile drawer. Supported languages: English, Spanish, Hindi, French, Italian, Russian, Telugu, and Tamil.
-- The app has no in-app purchases, ads, or analytics.
+- Register: profile icon, then create an account with an email address; a code is emailed to it. Sign in the same way.
+- User content: people submit only numbers (chant counts); names are not shown to other people. Initiative names and descriptions are written by administrators and center editors whom administrators appoint.
+- The app has no in-app purchases, paid content, ads, or analytics.

@@ -13,7 +13,7 @@ before changing the UI.
   Generation) and are gitignored. Never edit or commit them. Configure native
   behavior in `src/app.json` and config plugins instead.
 - The Cloudflare Worker API is `src/api/` and uses Turso. `database/schema.sql`
-  defines the only table, `chants`.
+  defines the tables, `chants` and `initiatives`.
 - Web is a single-page app served as static files (no server rendering);
   Worker configs are `src/web/cloudflare.config.ts` (web) and
   `src/api/cloudflare.config.ts` (API).
@@ -71,9 +71,13 @@ only `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ALLOWED_ORIGINS`, and
 
 ## API rules
 
-`GET /admin/locations` is for Sai Commons administrators only (`auth.ts`).
-The Mantra Worker has three public routes: `GET /aggregate`, `GET /daily`
-(`?user_id=` or `?anonymous=true`), and `POST /submit`. `POST /account-cleanup`
+`GET /admin/locations` is for Sai Commons administrators, and for center editors limited to their centers'
+initiatives.
+Public routes: `GET /aggregate`, `GET /daily` (`?user_id=` or `?anonymous=true`),
+`GET /initiatives`, and `POST /submit`. Creating, changing and deleting
+initiatives needs an administrator, or an editor of the initiative's center.
+`general` is the initiative for entries that name none. An administrator may close
+it, which also refuses submissions from app versions that predate initiatives. `POST /account-cleanup`
 is internal: Sai Commons calls it over a service binding, with
 `ACCOUNT_CLEANUP_SECRET`, to unlink a user's chants before permanently deleting them. Auth, registration, OTP,
 review login, management, and feedback belong to Sai Commons, not this Worker.

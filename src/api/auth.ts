@@ -1,11 +1,15 @@
 import type { Env } from './env';
 import { json } from './http';
 
-/**
- * Returns a response that refuses the request unless the caller is a signed-in Sai Commons
- * administrator, or `null` when they are.
- */
-export async function refuseNonAdmin(request: Request, env: Env): Promise<Response | null> {
+export interface Caller {
+  id: string;
+  isAdmin: boolean;
+  /** Sai Commons center IDs the caller edits. */
+  editorFor: number[];
+}
+
+/** Asks Sai Commons who is calling. Returns a response that refuses the request when nobody is signed in. */
+export async function requireCaller(request: Request, env: Env): Promise<Caller | Response> {
   const authorization = request.headers.get('authorization');
   if (!authorization) return json(401, { error: 'Sign in to continue' });
   // Sai Commons binds a token to the app's API key, so forward the caller's own.
@@ -19,7 +23,15 @@ export async function refuseNonAdmin(request: Request, env: Env): Promise<Respon
     return unavailable();
   }
   if (response.status === 401) return json(401, { error: 'Sign in again to continue' });
-  const body = response.ok ? await response.json().catch(() => null) as { user?: { role?: unknown } } | null : null;
-  if (!body && response.status !== 403) return unavailable();
-  return body?.user?.role === 'admin' ? null : json(403, { error: 'Only administrators can see this' });
+  if (response.status === 403) return json(403, { error: 'Your account cannot do this' });
+  const body = response.ok
+    ? await response.json().catch(() => null) as { user?: { id?: unknown; role?: unknown; editor_for?: unknown } } | null
+    : null;
+  const user = body?.user;
+  if (!user || typeof user.id !== 'string') return unavailable();
+  return {
+    id: user.id,
+    isAdmin: user.role === 'admin',
+    editorFor: Array.isArray(user.editor_for) ? user.editor_for.filter((id): id is number => Number.isInteger(id)) : [],
+  };
 }

@@ -27,6 +27,7 @@ export function FormInput({
       </Text>
       <TextInput
         style={styles.input}
+        accessibilityLabel={label}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}

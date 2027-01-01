@@ -1,7 +1,10 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useApp } from '@/context/AppContext';
+import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/i18n';
+import { canSeeLocations } from '@/lib/initiatives';
 import { useNavLayout } from '@/lib/navLayout';
 import { colors } from '@/lib/theme';
 import { bg, fg, line } from '@saicommons/drawer';
@@ -9,6 +12,9 @@ import { bg, fg, line } from '@saicommons/drawer';
 export default function TabLayout() {
   const { t } = useTranslation();
   const isLeftNav = useNavLayout() === 'left';
+  const { user } = useAuth();
+  const { initiatives } = useApp();
+  const showLocations = canSeeLocations(user, initiatives);
 
   return (
     <Tabs
@@ -50,7 +56,17 @@ export default function TabLayout() {
           ),
         }}
       />
-      <Tabs.Screen name="locations" options={{ href: null }} />
+      <Tabs.Screen
+        name="locations"
+        options={{
+          // `href: null` leaves the tab out.
+          href: showLocations ? undefined : null,
+          title: t('adminMap.title'),
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="map-outline" size={size} color={color as string} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

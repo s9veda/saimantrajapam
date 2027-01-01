@@ -1,23 +1,54 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, RefreshControl, Pressable } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Card } from '@/components/Card';
 import { Histogram } from '@/components/Histogram';
+import { InitiativeChips } from '@/components/InitiativeChips';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { DailyCount } from '@/types';
 import { useTranslation } from '@/i18n';
+import { todayIso } from '@/lib/date';
+import { GENERAL_ID, initiativeName, initiativeStatus } from '@/lib/initiatives';
 import { screenStyles } from '@/lib/screenStyles';
+import { api } from '@/services/api';
 import { colors } from '@/lib/theme';
 import { themed, bg } from '@saicommons/drawer';
 
 export default function BreakdownScreen() {
   const { t } = useTranslation();
-  const { aggregateData, myDaily, loading, error, refreshData } = useApp();
+  const { aggregateData, myDaily, initiatives, loading, error, refreshData } = useApp();
   const { user } = useAuth();
   const [scope, setScope] = useState<'my' | 'all'>('all');
   const showMine = scope === 'my';
-  const daily = showMine ? myDaily : aggregateData?.daily ?? [];
+  const [wanted, setWanted] = useState<string | null>(null);
+  const userId = user?.id ?? null;
+  const today = todayIso();
+  // Ended and closed ones stay listed; those not started yet have nothing to show.
+  const started = initiatives.filter((one) => initiativeStatus(one, today) !== 'upcoming');
+  const filter = started.some((one) => one.id === wanted) ? wanted : null;
+  const [filtered, setFiltered] = useState<{ key: string; all: DailyCount[]; mine: DailyCount[]; failed: boolean } | null>(null);
+  const key = `${filter} ${userId}`;
+
+  useEffect(() => {
+    if (!filter) return;
+    let active = true;
+    void Promise.all([api.fetchAggregates(filter), api.fetchUserDaily(userId, filter)]).then(([all, mine]) => {
+      if (!active) return;
+      setFiltered({ key, all: all.ok ? all.data.daily : [], mine: mine.ok ? mine.data.daily : [], failed: !all.ok || !mine.ok });
+    });
+    return () => {
+      active = false;
+    };
+    // `aggregateData` changes after a submission or a refresh, which makes this read stale.
+  }, [filter, userId, key, aggregateData]);
+
+  const shown = filter && filtered?.key === key ? filtered : null;
+  const waiting = Boolean(filter) && !shown;
+  const daily = filter
+    ? (showMine ? shown?.mine : shown?.all) ?? []
+    : showMine ? myDaily : aggregateData?.daily ?? [];
+  const failed = filter ? Boolean(shown?.failed) : Boolean(error) && !loading;
 
   return (
     <View style={screenStyles.container}>
@@ -47,6 +78,16 @@ export default function BreakdownScreen() {
               ))}
           </View>
 
+          {initiatives.some((one) => one.id !== GENERAL_ID) && (
+            <View style={styles.initiatives}>
+              <InitiativeChips<string | null>
+                options={[{ id: null, name: t('initiatives.all') }, ...started.map((one) => ({ id: one.id, name: initiativeName(one, t) }))]}
+                value={filter}
+                onChange={setWanted}
+              />
+            </View>
+          )}
+
           {daily.length > 0 && (
             <Card style={styles.summaryCard}>
               <Text style={styles.summaryTitle}>{t('breakdown.summary')}</Text>
@@ -72,12 +113,12 @@ export default function BreakdownScreen() {
           )}
 
           <Card style={styles.breakdownCard}>
-            <Histogram data={daily as DailyCount[]} />
+            {waiting ? <Text style={styles.waiting}>{t('status.loading')}</Text> : <Histogram data={daily} />}
           </Card>
         </LinearGradient>
       </ScrollView>
 
-      {error && !loading && (
+      {failed && (
         <View style={screenStyles.errorBanner}>
           <Text style={screenStyles.errorText}>{t('errors.loadFailed')}</Text>
         </View>
@@ -112,6 +153,14 @@ const styles = themed(StyleSheet.create({
   },
   filterTextActive: {
     color: colors.white,
+  },
+  initiatives: {
+    alignItems: 'center',
+  },
+  waiting: {
+    textAlign: 'center',
+    color: colors.muted,
+    fontFamily: 'Inter_400Regular',
   },
   breakdownCard: {
     marginBottom: 16,

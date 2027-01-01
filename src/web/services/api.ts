@@ -1,6 +1,6 @@
 import { getToken, loadToken } from '@saicommons/drawer';
 import { SAICOMMONS_API_KEY } from '@/services/saicommons';
-import type { AdminLocations, AggregateData, DailyCount, ApiResponse, SubmitPayload } from '@/types';
+import type { AdminLocations, AggregateData, DailyCount, ApiResponse, Initiative, InitiativeInput, SubmitPayload } from '@/types';
 
 import { savedResponse, saveResponse } from './savedResponses';
 
@@ -51,14 +51,40 @@ async function authHeaders(): Promise<Record<string, string>> {
   };
 }
 
+const change = async (method: 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown) => request<unknown>(path, {
+  method,
+  headers: await authHeaders(),
+  ...(body ? { body: JSON.stringify(body) } : {}),
+});
+
 export const api = {
-  fetchAdminLocations: async () => request<AdminLocations>('/admin/locations', { headers: await authHeaders() }),
+  fetchInitiatives: () => request<{ initiatives: Initiative[] }>('/initiatives'),
 
-  fetchAggregates: () => savedRequest<AggregateData>('/aggregate'),
+  createInitiative: (input: Partial<InitiativeInput>) => change('POST', '/initiatives', input),
 
-  fetchUserDaily: (userId: string | null) => savedRequest<{ daily: DailyCount[] }>(
-    userId ? `/daily?user_id=${encodeURIComponent(userId)}` : '/daily?anonymous=true',
+  updateInitiative: (id: string, input: Partial<InitiativeInput>) => change('PATCH', `/initiatives/${encodeURIComponent(id)}`, input),
+
+  deleteInitiative: (id: string) => change('DELETE', `/initiatives/${encodeURIComponent(id)}`),
+
+  fetchAdminLocations: async (initiativeId?: string | null) => request<AdminLocations>(
+    initiativeId ? `/admin/locations?initiative_id=${encodeURIComponent(initiativeId)}` : '/admin/locations',
+    { headers: await authHeaders() },
   ),
 
-  submitJapam: (payload: SubmitPayload) => request<unknown>('/submit', post(payload)),
+  /** The list for submitting and browsing; kept for offline use. `fetchInitiatives` is always fresh. */
+  fetchSavedInitiatives: () => savedRequest<{ initiatives: Initiative[] }>('/initiatives'),
+
+  fetchAggregates: (initiativeId?: string | null) => savedRequest<AggregateData>(
+    initiativeId ? `/aggregate?initiative_id=${encodeURIComponent(initiativeId)}` : '/aggregate',
+  ),
+
+  fetchUserDaily: (userId: string | null, initiativeId?: string | null) => savedRequest<{ daily: DailyCount[] }>(
+    `/daily?${userId ? `user_id=${encodeURIComponent(userId)}` : 'anonymous=true'}${initiativeId ? `&initiative_id=${encodeURIComponent(initiativeId)}` : ''}`,
+  ),
+
+  /** A signed-in person's token goes along, so a daily limit can be counted against their account. */
+  submitJapam: async (payload: SubmitPayload) => request<unknown>('/submit', {
+    ...post(payload),
+    ...(payload.user_id ? { headers: await authHeaders() } : {}),
+  }),
 };

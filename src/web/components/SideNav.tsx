@@ -4,7 +4,10 @@ import { router, usePathname, type Href } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { bg, fg, themed } from '@saicommons/drawer';
+import { useApp } from '@/context/AppContext';
+import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/i18n';
+import { canSeeLocations } from '@/lib/initiatives';
 import { PINNED_NAV_WIDTH } from '@/lib/navLayout';
 import { SECTION_PATHS, SECTIONS } from '@/lib/sections';
 import { colors } from '@/lib/theme';
@@ -14,6 +17,9 @@ const DRAWER_WIDTH = 240;
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const { initiatives } = useApp();
+  const sections = SECTIONS.filter((section) => section.path !== '/locations' || canSeeLocations(user, initiatives));
 
   const open = (path: (typeof SECTIONS)[number]['path']) => {
     onNavigate?.();
@@ -24,7 +30,7 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <ScrollView contentContainerStyle={styles.items}>
-      {SECTIONS.map((section) => {
+      {sections.map((section) => {
         const selected = pathname === section.path;
         return (
           <Pressable

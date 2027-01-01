@@ -27,7 +27,7 @@ function renderDialogIdentity(user, locale) {
     },
     'react-native': {
       Image: 'Image', RefreshControl: 'RefreshControl', ScrollView: 'ScrollView', Text: 'Text', View: 'View',
-      StyleSheet: { create: (styles) => styles },
+      StyleSheet: { create: (styles) => styles }, useWindowDimensions: () => ({ height: 800 }),
     },
     'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
     '@expo/vector-icons': { Ionicons: 'Ionicons' },
@@ -36,10 +36,13 @@ function renderDialogIdentity(user, locale) {
     '@/components/DateInput': { DateInput: 'DateInput' },
     '@/components/FormInput': { FormInput: 'FormInput' },
     '@/components/Modal': { Modal: 'Modal' },
-    '@/context/AppContext': { useApp: () => ({}) },
+    '@/components/InitiativeCard': { InitiativeCard: 'InitiativeCard' },
+    '@/components/InitiativeChips': { InitiativeChips: 'InitiativeChips' },
+    '@/context/AppContext': { useApp: () => ({ initiatives: [], active: [], selected: null }) },
     '@/context/AuthContext': { useAuth: () => ({ user }) },
     '@/i18n': { useTranslation: () => ({ t: (key) => t(locale, key) }) },
-    '@/lib/date': { todayIso: () => '2026-01-01' },
+    '@/lib/date': { todayIso: () => '2026-01-01', clampDate: (value) => value },
+    '@/lib/initiatives': { entryDates: () => ({ max: '2026-01-01' }), GENERAL_ID: 'general', initiativeName: () => '' },
     '@/lib/theme': { colors: {} },
     '@saicommons/drawer': { themed: (styles) => styles, fg: (color) => color, bg: (color) => color, line: (color) => color },
     '../../assets/bg.jpg': 1,
@@ -54,7 +57,8 @@ function renderDialogIdentity(user, locale) {
   });
   const screen = exports.default();
   const modal = screen.props.children.find((child) => child?.type === 'Modal');
-  return modal.props.children[0].props.children[0];
+  // The dialog's content scrolls, and starts with who is submitting.
+  return modal.props.children[0].props.children[0].props.children[0];
 }
 
 test('submission dialog shows the current user or anonymous in each locale', () => {

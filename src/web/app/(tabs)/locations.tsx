@@ -2,25 +2,38 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import { Card } from '@/components/Card';
+import { InitiativeChips } from '@/components/InitiativeChips';
 import { LocationMap } from '@/components/LocationMap';
+import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/i18n';
+import { todayIso } from '@/lib/date';
+import { canManageInitiative, canSeeLocations, initiativeName, initiativeStatus } from '@/lib/initiatives';
 import { api } from '@/services/api';
 import { screenStyles } from '@/lib/screenStyles';
 import { colors } from '@/lib/theme';
-import type { AdminLocations } from '@/types';
+import type { AdminLocations, Initiative } from '@/types';
 import { themed } from '@saicommons/drawer';
 
-/** Administrators only: where people are chanting from. The API enforces the same rule. */
+/**
+ * Where people are chanting from: everywhere for administrators, and for a center editor the initiatives of their
+ * centers. The API enforces the same rule.
+ */
 export default function LocationsScreen() {
   const { user, loading } = useAuth();
-  if (loading) return <View style={screenStyles.container} />;
-  if (user?.role !== 'admin') return <Redirect href="/" />;
-  return <LocationsContent />;
+  const app = useApp();
+  const allowed = canSeeLocations(user, app.initiatives);
+  // An editor's right to be here depends on the initiatives.
+  if (loading || (!allowed && app.loading)) return <View style={screenStyles.container} />;
+  if (!user || !allowed) return <Redirect href="/" />;
+  return <LocationsContent key={user.id} user={user} initiatives={app.initiatives} />;
 }
 
-function LocationsContent() {
+function LocationsContent({ user, initiatives }: { user: { role: string; editor_for: number[] }; initiatives: Initiative[] }) {
   const { t } = useTranslation();
+  const [wanted, setWanted] = useState<string | null>(null);
+  const theirs = initiatives.filter((one) => canManageInitiative(one, user) && initiativeStatus(one, todayIso()) !== 'upcoming');
+  const filter = theirs.some((one) => one.id === wanted) ? wanted : null;
   const [data, setData] = useState<AdminLocations | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(true);
@@ -29,7 +42,7 @@ function LocationsContent() {
 
   const load = useCallback(async (isActive: () => boolean = () => true) => {
     setBusy(true);
-    const result = await api.fetchAdminLocations();
+    const result = await api.fetchAdminLocations(filter);
     if (!isActive()) return;
     if (result.ok) {
       setData(result.data);
@@ -37,7 +50,7 @@ function LocationsContent() {
     }
     setFailed(!result.ok);
     setBusy(false);
-  }, []);
+  }, [filter]);
 
   useEffect(() => {
     let active = true;
@@ -64,6 +77,17 @@ function LocationsContent() {
         refreshControl={<RefreshControl refreshing={busy} onRefresh={() => void load()} colors={[colors.primary]} />}
       >
         <Text style={screenStyles.title}>{t('adminMap.title')}</Text>
+        {theirs.length > 1 && (
+          <InitiativeChips<string | null>
+            options={[{ id: null, name: t('initiatives.all') }, ...theirs.map((one) => ({ id: one.id, name: initiativeName(one, t) }))]}
+            value={filter}
+            onChange={(id) => {
+              // The other initiative's places would be wrong until the new ones arrive.
+              if (id !== filter) setData(null);
+              setWanted(id);
+            }}
+          />
+        )}
         {data ? (
           <>
             <Card>
