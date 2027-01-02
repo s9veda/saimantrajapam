@@ -47,13 +47,13 @@ export function ProfileDrawer({ visible, onClose }: { visible: boolean; onClose:
 
   return (
     <SharedProfileDrawer
+      buildNumber={process.env.EXPO_PUBLIC_BUILD_NUMBER}
       theme={drawerTheme}
       visible={visible}
       user={user}
       onClose={onClose}
       onSignedIn={async (sharedUser, token) => {
         await completeSharedSignIn(sharedUser, token);
-        onClose();
       }}
       onSignOut={async () => {
         await logout();

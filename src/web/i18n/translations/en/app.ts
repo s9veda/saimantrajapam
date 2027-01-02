@@ -61,6 +61,7 @@ export default {
     lastDay: "Last day",
     daysLeft: "Days left: {days}",
     maxHint: "At most {max} per person per day",
+    limitLeft: "You can add {left} more for this date. The limit is {max} per person per day.",
     title: "Initiatives",
     manage: "Manage initiatives",
     hint: "Create and edit chant counts",

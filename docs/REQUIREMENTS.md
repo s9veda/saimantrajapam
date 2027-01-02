@@ -19,7 +19,7 @@ The app supports several counts, called initiatives. Administrators and editors 
 - Each entry counts toward one initiative. Entries that name none go to "General", which an administrator may close; app versions that predate initiatives then cannot submit.
 - Dates are the person's own calendar dates. An entry can be dated up to 14 days back, and an initiative takes entries dated inside it for 2 days after it ends.
 - When nothing is open, the dashboard says so and offers no submit button.
-- An initiative may have a start date, an end date, a goal, and a maximum per person per day, counted by the entry's date. Signed-in people are counted by account; others by a random ID kept in their browser or app, which clearing storage resets.
+- An initiative may have a start date, an end date, a goal, and a maximum per person per day, counted by the entry's date. Signed-in people are counted by account; others by what their browser or app has recorded on the device (never sent), which clearing storage resets.
 - Administrators manage all initiatives; editors manage those of the centers they edit.
 - Everyone, signed in or not, can see them and add to any that is open.
 - The dashboard shows a card for each open initiative. When one besides General is open, the submit dialog offers a choice.

@@ -61,6 +61,7 @@ export default {
     lastDay: "Último día",
     daysLeft: "Días restantes: {days}",
     maxHint: "Máximo {max} por persona al día",
+    limitLeft: "Puedes añadir {left} más para esta fecha. El máximo es {max} por persona al día.",
     title: "Iniciativas",
     manage: "Gestionar iniciativas",
     hint: "Crear y editar cuentas de cantos",

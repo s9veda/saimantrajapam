@@ -1,10 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { api } from '@/services/api';
-import { deviceId } from '@/services/deviceId';
 import { useAuth } from '@/context/AuthContext';
 import type { AggregateData, DailyCount, Initiative } from '@/types';
 import { todayIso } from '@/lib/date';
+import { enteredHere, recordEntry } from '@/lib/dailyLimit';
+import { useTranslation } from '@/i18n';
 import { activeInitiatives, pickInitiative } from '@/lib/initiatives';
 
 const DEFAULT_KEY = 'saimantrajapam:default-initiative';
@@ -33,6 +34,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const userId = user?.id ?? null;
   const [aggregateData, setAggregateData] = useState<AggregateData | null>(null);
   const [myDaily, setMyDaily] = useState<DailyCount[]>([]);
@@ -80,26 +82,32 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const submitJapam = useCallback(
     async (date: string, count: number, initiativeId?: string) => {
-      // Only an initiative with a daily limit needs to know the device.
-      const limited = initiatives.some((one) => one.id === initiativeId && one.max_per_day !== null);
+      // A daily limit is checked against what this device has already entered.
+      const limit = initiatives.find((one) => one.id === initiativeId)?.max_per_day ?? null;
+      if (limit !== null && initiativeId) {
+        const left = Math.max(0, limit - await enteredHere(AsyncStorage, initiativeId, date, userId));
+        if (count > left) {
+          return { success: false, error: t('initiatives.limitLeft').replace('{max}', limit.toLocaleString()).replace('{left}', left.toLocaleString()) };
+        }
+      }
       const res = await api.submitJapam({
         user_id: user?.id ?? null,
         name: user?.name ?? null,
         date,
         count,
         ...(initiativeId ? { initiative_id: initiativeId } : {}),
-        ...(limited ? { device_id: await deviceId() } : {}),
       });
       if (!res.ok) {
         // It may have been closed or changed since the list was read.
         if (res.status === 400) void refreshData();
         return { success: false, error: res.error };
       }
+      if (limit !== null && initiativeId) await recordEntry(AsyncStorage, initiativeId, date, userId, count, todayIso());
       setPickedId(null);
       await refreshData();
       return { success: true };
     },
-    [user, refreshData, initiatives],
+    [user, userId, refreshData, initiatives, t],
   );
 
   useEffect(() => {

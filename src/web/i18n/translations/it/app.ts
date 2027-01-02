@@ -36,6 +36,7 @@ export default {
     lastDay: "Ultimo giorno",
     daysLeft: "Giorni rimasti: {days}",
     maxHint: "Al massimo {max} per persona al giorno",
+    limitLeft: "Per questa data puoi aggiungerne ancora {left}. Il limite è {max} per persona al giorno.",
     title: "Iniziative",
     manage: "Gestisci iniziative",
     hint: "Crea e modifica i conteggi",

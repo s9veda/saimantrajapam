@@ -65,23 +65,24 @@ Endpoints:
   `initiative_id` (default `general`). The initiative must exist, not be archived,
   include the date. The date may be at most 14 days back, and an initiative
   stops taking entries 2 days after `end_date`; the API allows for UTC-12, the
-  app applies the person's own today. With a `max_per_day`, the insert also requires that the
-  person's total for that initiative and date stays within it: a request with
-  `Authorization` is checked with Sai Commons and counted by that user ID, one
-  claiming a `user_id` without it is refused, and others are counted by the request's `device_id` (a random ID the app keeps
-  in AsyncStorage under `saimantrajapam:device` and sends only to limited
-  initiatives), or by IP when there is none. A signed-in count includes anonymous
-  entries from the same device. It records the request IP (`CF-Connecting-IP`)
-  and the approximate location Cloudflare attaches to the request (`request.cf`;
-  no outside lookup), storing country codes as English names (`geo.ts`),
+  app applies the person's own today. With a `max_per_day`, a signed-in request
+  (`Authorization`, checked with Sai Commons) is counted by account, and the insert
+  requires that the person's total for that initiative and date stays within it;
+  one claiming a `user_id` without it is refused; and for an anonymous request only
+  that entry is checked. The app adds up the day's entries on the device before
+  sending (`lib/dailyLimit.ts`, stored under `saimantrajapam:daily`). No IP
+  address or device ID is stored.
+  It records the approximate location Cloudflare attaches to the request (`request.cf`;
+  no outside lookup), storing country codes as English names and coordinates
+  rounded to one decimal (`geo.ts`),
   inserts a row, and returns the inserted record.
 - `POST /account-cleanup` (`account.ts`) is called by Sai Commons over a service
   binding before it permanently deletes a user. It requires `x-account-cleanup-secret`
-  matching `ACCOUNT_CLEANUP_SECRET` and clears `user_id`, `name`, `ip`, and `device_id` on
+  matching `ACCOUNT_CLEANUP_SECRET` and clears `user_id` and `name` on
   that user's rows and `created_by` on their initiatives; counts and approximate
   locations remain in the totals.
 
-The tables are `initiatives` and `chants` (`database/schema.sql`; `chants` has id, initiative_id, user_id, name, date, ip,
+The tables are `initiatives` and `chants` (`database/schema.sql`; `chants` has id, initiative_id, user_id, name, date,
 country, city, latitude, longitude, count, created_at). Queries go through
 Turso's HTTP pipeline API (`turso.ts`). Sai Commons handles sign-in, sessions,
 and management directly; the Mantra Worker only checks who is calling (initiative
@@ -114,8 +115,9 @@ described in `README.md` and `AGENTS.md`.
   user's daily totals.
 - Signed-out users' "Anonymous" breakdown is every anonymous submission, not
   only their own.
-- The daily limit (`max_per_day`, none by default) counts anonymous people by a device ID,
-  which clearing storage replaces, so it deters rather than prevents. A count has no other limit, and
+- The daily limit (`max_per_day`, none by default) applies to anonymous people only
+  through the app's own record on the device, which clearing storage resets and a direct
+  API request bypasses, so it deters rather than prevents. A count has no other limit, and
   there is no rate limit.
 
 ## Database read caching

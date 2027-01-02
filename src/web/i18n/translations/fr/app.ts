@@ -37,6 +37,7 @@ export default {
     lastDay: "Dernier jour",
     daysLeft: "Jours restants : {days}",
     maxHint: "{max} au maximum par personne et par jour",
+    limitLeft: "Vous pouvez encore ajouter {left} pour cette date. La limite est de {max} par personne et par jour.",
     title: "Campagnes de japa",
     manage: "Gérer les campagnes",
     hint: "Créer et modifier des compteurs",

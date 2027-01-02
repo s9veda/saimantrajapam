@@ -123,12 +123,6 @@ A database made when initiatives limited each entry needs that column renamed, o
 turso db shell <db-name> "ALTER TABLE initiatives RENAME COLUMN max_per_entry TO max_per_day"
 ```
 
-The daily limit also records a device ID, so a database without that column needs it, once, before deploying the API:
-
-```sh
-turso db shell <db-name> "ALTER TABLE chants ADD COLUMN device_id TEXT"
-```
-
 ## Shared profile drawer
 
 The Expo app consumes a pinned snapshot of `@saicommons/drawer` in `src/vendor`,

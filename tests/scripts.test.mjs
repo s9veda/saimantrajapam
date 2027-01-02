@@ -206,6 +206,7 @@ test('npm app commands select the corresponding environment and platform', () =>
     mkdirSync(join(dir, 'bin'));
     mkdirSync(join(dir, 'env'));
     copyFileSync(join(root, 'scripts', 'app-env.mjs'), join(dir, 'scripts', 'app-env.mjs'));
+    copyFileSync(join(root, 'scripts', 'with-build-number.mjs'), join(dir, 'scripts', 'with-build-number.mjs'));
     copyFileSync(join(root, 'package.json'), join(dir, 'package.json'));
     copyFileSync(join(root, 'src', 'package.json'), join(dir, 'src', 'package.json'));
     writeFileSync(join(dir, 'env', '.dev.vars'), 'EXPO_PUBLIC_API_BASE_URL=http://localhost:8787\n');
@@ -230,13 +231,13 @@ writeFileSync(process.env.MOCK_LOG, JSON.stringify({
       ['web', ['start', '--web'], 'https://web.example'],
       ['ios', ['run:ios'], 'https://ios.example'],
       ['android', ['run:android'], 'https://android.example'],
-      ['export:web', ['export', '-p', 'web'], 'https://prod-web.example'],
+      ['export:web', ['export', '-p', 'web', '--clear'], 'https://prod-web.example'],
     ]) {
       for (const prefix of [dir, join(dir, 'src')]) {
         const result = spawnSync('npm', ['--prefix', prefix, 'run', script, '--', '--port', '9999'], {
           cwd: dir,
           encoding: 'utf8',
-          env: { ...process.env, PATH: `${join(dir, 'bin')}${delimiter}${process.env.PATH}`, MOCK_LOG: log },
+          env: { ...process.env, PATH: `${join(dir, 'bin')}${delimiter}${process.env.PATH}`, MOCK_LOG: log, EXPO_PUBLIC_BUILD_NUMBER: '7' },
         });
         assert.equal(result.status, 0, result.stderr);
         assert.deepEqual(JSON.parse(readFileSync(log, 'utf8')), { args: [...args, '--port', '9999'], url });

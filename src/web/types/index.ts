@@ -47,7 +47,6 @@ export type { User as SaiCommonsUser } from '@saicommons/drawer';
 
 export interface SubmitPayload {
   initiative_id?: string;
-  device_id?: string;
   user_id?: string | null;
   name: string | null;
   date: string;

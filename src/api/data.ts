@@ -1,6 +1,6 @@
 import type { Env } from './env';
 import { requireCaller } from './auth';
-import { clientIp, requestLocation } from './geo';
+import { requestLocation } from './geo';
 import { json, readJson } from './http';
 import { cachedQuery } from './cache';
 import { BACKDATE_DAYS, dateAt, GENERAL_ID, GRACE_DAYS, isValidDate } from './initiatives';
@@ -128,7 +128,7 @@ export async function submit(req: Request, env: Env): Promise<Response> {
   const payload = await readJson(req);
   if (!payload) return json(400, { error: 'Invalid JSON' });
 
-  const { name, user_id: userId, initiative_id: initiative, device_id: device, date, count } = payload;
+  const { name, user_id: userId, initiative_id: initiative, date, count } = payload;
   if (date === undefined || date === null || count === undefined || count === null) {
     return json(400, { error: 'Missing required fields: date and count' });
   }
@@ -153,12 +153,7 @@ export async function submit(req: Request, env: Env): Promise<Response> {
     return json(400, { error: 'Invalid initiative_id' });
   }
 
-  if (device !== undefined && device !== null && (typeof device !== 'string' || !/^[A-Za-z0-9-]{8,64}$/.test(device))) {
-    return json(400, { error: 'Invalid device_id' });
-  }
-
   const initiativeId = initiative || GENERAL_ID;
-  const ip = clientIp(req);
   const geolocation = requestLocation(req);
   const resolvedUserId = typeof userId === 'string' && userId.trim() ? userId.trim() : null;
   const resolvedName = typeof name === 'string' && name.trim() ? name.trim() : null;
@@ -184,36 +179,30 @@ export async function submit(req: Request, env: Env): Promise<Response> {
     }
     const max = target.max_per_day === null ? null : Number(target.max_per_day);
     let ownerId = resolvedUserId;
-    // Kept only where a limit needs it.
-    const storedDevice = max !== null && typeof device === 'string' ? device : null;
-    // Whose earlier entries for the date count against the limit. Without a sign-in that is the device, or the
-    // network address for a sender that names none.
-    let mine: { sql: string; args: (string | null)[] } = storedDevice
-      ? { sql: 'device_id = ?', args: [storedDevice] }
-      : { sql: 'user_id IS NULL AND ip IS ?', args: [ip] };
     if (max !== null) {
       if (req.headers.get('authorization')) {
         const caller = await requireCaller(req, env);
         if (caller instanceof Response) return caller;
         ownerId = caller.id;
-        // Entries made on this device before signing in count too.
-        mine = storedDevice
-          ? { sql: '(user_id = ? OR (user_id IS NULL AND device_id = ?))', args: [caller.id, storedDevice] }
-          : { sql: 'user_id = ?', args: [caller.id] };
       } else if (resolvedUserId) {
         // An unchecked user ID would give a fresh allowance to anyone who made one up.
         return json(401, { error: 'Sign in again to continue' });
       }
     }
+    const signedIn = max !== null && req.headers.has('authorization');
+    const over = (left: number) => json(400, { error: `At most ${max} per person per day. You can add ${left} more for this date.` });
+    // Without a sign-in nothing identifies the sender, so only the single entry is checked here; the app adds up the
+    // day's entries on the device.
+    if (max !== null && !signedIn && count > max) return over(max);
 
     const id = crypto.randomUUID();
     const createdAt = nowIso();
-    const used = `(SELECT COALESCE(SUM(count), 0) FROM chants WHERE initiative_id = ? AND date = ? AND ${mine.sql})`;
-    // The limit is checked by the insert itself, so entries sent at the same moment cannot both slip under it.
+    const used = '(SELECT COALESCE(SUM(count), 0) FROM chants WHERE initiative_id = ? AND date = ? AND user_id = ?)';
+    // A signed-in limit is checked by the insert itself, so entries sent at the same moment cannot both slip under it.
     const inserted = await query(
       env,
-      `INSERT INTO chants (id, initiative_id, user_id, name, date, count, ip, country, city, latitude, longitude, created_at, device_id)
-       ${max === null ? 'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)' : `SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${used} + ? <= ?`}`,
+      `INSERT INTO chants (id, initiative_id, user_id, name, date, count, country, city, latitude, longitude, created_at)
+       ${signedIn ? `SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${used} + ? <= ?` : 'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'}`,
       [
         id,
         initiativeId,
@@ -221,20 +210,17 @@ export async function submit(req: Request, env: Env): Promise<Response> {
         resolvedName,
         date,
         count,
-        ip,
         geolocation.country ?? null,
         geolocation.city ?? null,
         geolocation.latitude ?? null,
         geolocation.longitude ?? null,
         createdAt,
-        storedDevice,
-        ...(max === null ? [] : [initiativeId, date, ...mine.args, count, max]),
+        ...(signedIn ? [initiativeId, date, ownerId, count, max] : []),
       ],
     );
-    if (max !== null && !inserted.changes) {
-      const spent = (await query(env, `SELECT ${used} AS total`, [initiativeId, date, ...mine.args])).rows[0];
-      const left = Math.max(0, max - Number(spent?.total ?? 0));
-      return json(400, { error: `At most ${max} per person per day. You can add ${left} more for this date.` });
+    if (signedIn && !inserted.changes) {
+      const spent = (await query(env, `SELECT ${used} AS total`, [initiativeId, date, ownerId])).rows[0];
+      return over(Math.max(0, max! - Number(spent?.total ?? 0)));
     }
     return json(200, {
       ok: true,
@@ -245,7 +231,6 @@ export async function submit(req: Request, env: Env): Promise<Response> {
         name: resolvedName,
         date,
         count,
-        ip,
         country: geolocation.country ?? null,
         city: geolocation.city ?? null,
         latitude: geolocation.latitude ?? null,

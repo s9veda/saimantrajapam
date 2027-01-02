@@ -15,14 +15,10 @@ function countryName(code: unknown): string | null {
   return SHORT_NAMES[code] ?? countryNames.of(code) ?? null;
 }
 
+/** Rounded to one decimal (about 11 km), so no finer position than the city is kept. */
 function coordinate(value: unknown): number | null {
   const parsed = typeof value === 'string' && value.trim() ? Number(value) : NaN;
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
-export function clientIp(request: Request): string | null {
-  const ip = request.headers.get('CF-Connecting-IP')?.trim();
-  return ip || null;
+  return Number.isFinite(parsed) ? Math.round(parsed * 10) / 10 : null;
 }
 
 /** The approximate location Cloudflare attaches to each request; no outside lookup is made. */

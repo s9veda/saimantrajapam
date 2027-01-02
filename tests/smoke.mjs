@@ -270,7 +270,7 @@ await ok('account cleanup needs the shared secret and unlinks only that user, ke
   const before = total();
   assert.equal((await cleanUp(configured, 'shared', { user_id: 'shared-user-1' })).status, 200);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM chants WHERE user_id = 'shared-user-1'").get().n, 0);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM chants WHERE user_id IS NULL AND (name IS NOT NULL OR ip IS NOT NULL) AND count = 5').get().n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM chants WHERE user_id IS NULL AND name IS NOT NULL AND count = 5').get().n, 0);
   assert.equal(total(), before);
 });
 
@@ -337,22 +337,16 @@ await ok('admins manage any initiative, editors only those of their centers', as
   assert.equal((await signed('editor-token', { count: 1 })).status, 400);
   assert.equal((await signed('editor-token', { date: '2020-03-30' })).status, 200, 'each date has its own allowance');
   assert.equal((await signed('admin-token')).status, 200, 'as does each person');
-  // Without a sign-in, the network address stands for the person.
+  // Without a sign-in nothing identifies the sender, so only each entry is held to the limit.
   assert.equal((await entry({ date: '2020-03-20', count: 100 })).status, 200);
-  assert.equal((await entry({ date: '2020-03-20', count: 9 })).status, 400);
-  assert.equal((await call(env, 'POST', '/submit', { initiative_id: id, date: '2020-03-20', count: 9 }, { 'CF-Connecting-IP': '9.9.9.9' })).status, 200);
-  // A device ID stands for the person, so people sharing a connection each have an allowance.
-  const from = (device_id, extra) => entry({ date: '2020-03-21', count: 100, device_id, ...extra });
-  assert.equal((await from('device-one')).status, 200);
-  assert.equal((await from('device-two')).status, 200);
-  assert.equal((await from('device-one', { count: 9 })).status, 400);
-  assert.equal((await from('bad id')).status, 400);
-  // Signing in on that device does not start over, nor does signing out again.
-  assert.equal((await signed('editor-token', { date: '2020-03-21', count: 9, device_id: 'device-one' })).status, 400);
-  assert.equal((await signed('editor-token', { date: '2020-03-21', count: 8, device_id: 'device-one' })).status, 200);
-  assert.equal((await from('device-one', { count: 1 })).status, 400);
-  const open = await send(null, 'POST', '/submit', { date: '2020-03-21', count: 1, device_id: 'device-one' });
-  assert.equal(db.prepare('SELECT device_id FROM chants WHERE id = ?').get(open.body.inserted[0].id).device_id, null, 'not kept without a limit');
+  assert.equal((await entry({ date: '2020-03-20', count: 9 })).status, 200);
+  assert.equal((await entry({ date: '2020-03-21', count: 100 })).status, 200);
+  assert.equal((await entry({ date: '2020-03-21', count: 100 })).status, 200);
+  // A signed-in person's anonymous entries are counted by the app, not here.
+  assert.equal((await signed('editor-token', { date: '2020-03-21', count: 8 })).status, 200);
+  // A device ID from an older app is ignored, not stored.
+  assert.equal((await send(null, 'POST', '/submit', { date: '2020-03-21', count: 1, device_id: 'device-one' })).status, 200);
+  assert.ok(!db.prepare('PRAGMA table_info(chants)').all().some((column) => column.name === 'device_id'));
 
   assert.equal((await send(null, 'GET', `/aggregate?initiative_id=${id}`)).body.total, 625);
   assert.equal((await send(null, 'GET', '/aggregate')).body.total, 640);
@@ -395,7 +389,6 @@ await ok('the schema change keeps existing entries, under General', async () => 
     city TEXT, latitude REAL, longitude REAL, count INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT '');
     INSERT INTO chants (id, date, count) VALUES ('a', '2020-01-01', 3);`);
   old.exec("ALTER TABLE chants ADD COLUMN initiative_id TEXT NOT NULL DEFAULT 'general'");
-  old.exec('ALTER TABLE chants ADD COLUMN device_id TEXT');
   old.exec(readFileSync(path.join(repo, 'database/schema.sql'), 'utf8'));
   assert.equal(old.prepare('SELECT initiative_id FROM chants').get().initiative_id, 'general');
 });

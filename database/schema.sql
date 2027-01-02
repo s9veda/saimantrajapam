@@ -22,11 +22,9 @@ INSERT OR IGNORE INTO initiatives (id, name) VALUES ('general', 'General');
 CREATE TABLE IF NOT EXISTS chants (
     id TEXT PRIMARY KEY,
     initiative_id TEXT NOT NULL DEFAULT 'general',
-    device_id TEXT,                      -- random per browser or install; kept only for initiatives with a daily limit
     user_id TEXT,
     name TEXT,
     date TEXT NOT NULL,
-    ip TEXT,
     country TEXT,
     city TEXT,
     latitude REAL,

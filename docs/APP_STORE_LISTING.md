@@ -34,9 +34,9 @@ https://saicommons.s9veda.org/privacy
 
 ## Privacy details to declare
 
-- Each submission stores the sender's IP address and an approximate location (country, city, coordinates) provided by Cloudflare, which hosts the service, including anonymous ones. Declare it as coarse (city-level) location, not precise location: the app does not use GPS or request location permission.
+- Each submission stores an approximate location (country, city, coordinates rounded to about 11 km) provided by Cloudflare, which hosts the service, including anonymous ones. IP addresses are not stored with entries. Declare it as coarse (city-level) location, not precise location: the app does not use GPS or request location permission.
 - Signed-in submissions also store the user ID and name. Accounts use an email address.
-- Initiatives with a daily limit also store a random ID made by the app for that install (not the device's advertising or hardware ID). Declare it as an identifier.
+- No device identifier is collected.
 - Declare coarse location, identifiers, contact information, and usage data (chant counts) accordingly. Nothing is used for tracking or advertising.
 
 ## Contact email
@@ -58,3 +58,7 @@ s9veda@gmail.com
 - Register: profile icon, then create an account with an email address; a code is emailed to it. Sign in the same way.
 - User content: people submit only numbers (chant counts); names are not shown to other people. Initiative names and descriptions are written by administrators and center editors whom administrators appoint.
 - The app has no in-app purchases, paid content, ads, or analytics.
+- Purpose and audience: for Sri Sathya Sai devotees who chant mantras, alone or together. It records daily chant counts and shows shared totals, so a group can work toward a goal without collecting counts by hand.
+- External services: Cloudflare (hosting, and the approximate city of each entry), Turso (database), Sai Commons (our own service) for accounts and sign-in, with Brevo sending the emailed codes. There are no in-app purchases, payments or AI services.
+- Regions: the app works the same in every country. What a signed-in person can see or manage depends on their role and center.
+- Third-party material: The picture of Sri Sathya Sai Baba used in the app is not copyrighted. It is not in a regulated industry.
